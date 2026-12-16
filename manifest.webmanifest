@@ -1,0 +1,46 @@
+{
+ "name": "Viet Study",
+ "short_name": "Viet Study",
+ "description": "Vietnamese flashcards and practice for Join In 1 and 2.",
+ "lang": "en",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#f4f3fb",
+ "theme_color": "#4b36c4",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Review",
+   "url": "./#review"
+  },
+  {
+   "name": "Drill",
+   "url": "./#drill"
+  },
+  {
+   "name": "Progress",
+   "url": "./#progress"
+  }
+ ]
+}
