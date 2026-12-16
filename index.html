@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Viet Study">
+<meta name="apple-mobile-web-app-title" content="Học Gì">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<title>Viet Study</title>
+<title>Học Gì</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@ button{cursor:pointer}
 :root[data-theme=dark] .top{background:#2a2160}:root[data-theme=light] .top{background:#4b36c4}
 </style>
 <header class="top">
-  <div class="row"><h1>Ôn bài</h1><span class="sub">Vietnamese study · Join In 1 &amp; 2 · southern by default</span><span class="pill" id="sync">Saved on this device</span></div>
+  <div class="row"><h1>Học Gì</h1><span class="sub">Vietnamese study · Join In 1 &amp; 2 · southern by default</span><span class="pill" id="sync">Saved on this device</span></div>
   <nav class="tabs" id="tabs">
     <a href="#">Home</a><a href="#review">Review</a><a href="#type">Type</a><a href="#listen">Listen</a><a href="#tones">Tones</a><a href="#build">Build</a><a href="#match">Match</a><a href="#drill">Drill</a><a href="#coach">Claude tutor</a><a href="#words">Words</a><a href="#add">Add</a><a href="#progress">Progress</a>
   </nav>
@@ -278,8 +278,8 @@ const lsSet = (k, v) => { try { if (v === '') localStorage.removeItem(k); else l
 const lsObj = k => { try { const j = JSON.parse(lsGet(k) || '{}'); return j && typeof j === 'object' ? j : {}; } catch (e) { return {}; } };
 SY.token = lsGet(SY.k.token); SY.repo = lsGet(SY.k.repo); SY.last = +lsGet(SY.k.last) || 0; SY.dirty = lsGet(SY.k.dirty) === '1'; SY.status = SY.token ? 'idle' : 'off';
 const SY_KEY = /^(github_pat_[A-Za-z0-9_]{30,}|gh[pousr]_[A-Za-z0-9]{30,})$/, SY_FATAL = ['bad_key', 'no_repo', 'forbidden', 'bad_remote', 'newer'];
-const SY_NEW_REPO = 'https://github.com/new?name=viet-study-data&visibility=private&description=Viet+Study+synced+progress';
-const SY_NEW_KEY = 'https://github.com/settings/personal-access-tokens/new?name=Viet+Study+sync&description=Lets+Viet+Study+keep+your+progress+in+sync+through+the+viet-study-data+repository&expires_in=none&contents=write';
+const SY_NEW_REPO = 'https://github.com/new?name=viet-study-data&visibility=private&description=H%E1%BB%8Dc+G%C3%AC+synced+progress';
+const SY_NEW_KEY = 'https://github.com/settings/personal-access-tokens/new?name=H%E1%BB%8Dc+G%C3%AC+sync&description=Lets+H%E1%BB%8Dc+G%C3%AC+keep+your+progress+in+sync+through+the+viet-study-data+repository&expires_in=none&contents=write';
 const SY_MSG = {
   offline: 'Waiting for a connection. Changes are saved on this device and sync when you are back online.',
   bad_key: 'GitHub did not accept the sync key. It may have been deleted or expired. Turn sync off and set it up again.',
@@ -287,7 +287,7 @@ const SY_MSG = {
   forbidden: 'That key can read your progress but not write it. Create it again with Contents set to Read and write.',
   rate: 'GitHub is limiting requests right now. Sync will try again shortly.',
   bad_remote: 'The synced data on GitHub could not be read, so nothing was changed.',
-  newer: 'Another device runs a newer version of Viet Study. Close and reopen the app here to update it.',
+  newer: 'Another device runs a newer version of Học Gì. Close and reopen the app here to update it.',
   server: 'GitHub had a problem. Sync will try again shortly.',
   not_a_key: 'That does not look like a GitHub key. It starts with github_pat_.',
   storage: 'Could not save the key on this device.'};
@@ -568,7 +568,7 @@ function claudeErr(e, el) {
   if (c === 'not_granted') sample = null;
 }
 async function explain(c, el) {
-  if (!sample) { el.innerHTML = '<p class="mute">Claude explanations work in the Claude version of Viet Study.</p>'; return; }
+  if (!sample) { el.innerHTML = '<p class="mute">Claude explanations work in the Claude version of Học Gì.</p>'; return; }
   el.innerHTML = '<p class="mute">Asking Claude…</p>';
   try {
     const r = await askJSON(`Explain this flashcard. Vietnamese: "${c.vi}". English: "${c.en}". ${c.n ? 'Note: ' + c.n + '.' : ''}\nReturn JSON {"meaning": string, "usage": string (when and with whom to use it, 1-2 sentences), "examples": [{"vi": string, "en": string}] (2 or 3 short southern examples), "north": string (how the North differs, or ""), "tip": string (a tone or memory tip, 1 sentence)}`);
@@ -651,7 +651,7 @@ window.addEventListener('pagehide', flushLocal);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushLocal(); });
 function appBox() {
   const app = APP.installed ? '<p class="small mute" style="margin-top:0">Installed on this device. It works offline.</p>'
-    : APP.prompt ? '<div class="bar" style="margin-top:0"><button class="btn" id="appinstall">Install Viet Study</button></div><p class="small mute">It gets its own icon and window, and works offline.</p>'
+    : APP.prompt ? '<div class="bar" style="margin-top:0"><button class="btn" id="appinstall">Install Học Gì</button></div><p class="small mute">It gets its own icon and window, and works offline.</p>'
     : `<p class="small mute" style="margin-top:0">${APP.ios ? 'To install on iPhone or iPad: open this page in Safari, tap Share, then Add to Home Screen.' : 'To install: choose Install or Add to Home screen in your browser menu. In Safari on a Mac, choose File, then Add to Dock.'} Once it has loaded, it works offline.</p>`;
   const last = S.meta.backupAt ? 'Last backup: ' + new Date(S.meta.backupAt).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) + '.' : Object.keys(S.prog).length ? 'No backup saved yet.' : '';
   return `<div class="box"><h3>App and backup</h3>${app}
@@ -662,7 +662,7 @@ function appBox() {
 }
 async function saveBackup() {
   const data = JSON.stringify({app:'viet-study', v:1, at:Date.now(), prog:S.prog, edits:S.edits, meta:S.meta});
-  const name = 'viet-study-backup-' + today() + '.json', file = new File([data], name, {type:'application/json'});
+  const name = 'hoc-gi-backup-' + today() + '.json', file = new File([data], name, {type:'application/json'});
   let done = false;
   if (APP.ios && navigator.canShare && navigator.canShare({files:[file]})) { try { await navigator.share({files:[file]}); done = true; } catch (e) { if (e && e.name === 'AbortError') return; } }
   if (!done) { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
@@ -724,7 +724,7 @@ function appBoxClaude() {
     app = `<p class="small mute" style="margin-top:0">You're in the desktop app. Its Dock icon shows how many cards are waiting.</p><div class="setgrid">${sw('tray', 'Due count in the menu bar')}${sw('notify', 'Reminder when cards come due')}</div>`;
   } else if (desk && DESK.install === 'available') app = `<div class="bar" style="margin-top:0"><button class="btn" id="dinstall">Install as a desktop app</button></div><p class="small mute">It gets its own window and Dock icon, a count of cards waiting, and an optional menu bar item and reminders.</p>`;
   else if (desk && DESK.install === 'installed') app = `<p class="small mute" style="margin-top:0">The desktop app is installed on this computer.</p>${desk.install.open ? '<div class="bar"><button class="btn" id="dopen">Open the desktop app</button></div>' : ''}`;
-  else app = `<p class="small mute" style="margin-top:0">To use Viet Study as a desktop app with its own window and Dock icon, open this page in the Claude desktop app on your computer and choose Install as app.</p>`;
+  else app = `<p class="small mute" style="margin-top:0">To use Học Gì as a desktop app with its own window and Dock icon, open this page in the Claude desktop app on your computer and choose Install as app.</p>`;
   return `<div class="box"><h3>App and backup</h3>${app}
     <p class="small mute">${S.mode === 'db' ? 'Your progress syncs across your devices through Claude.' : 'Your progress is saved on this device.'} A backup file is a spare copy that you keep yourself.</p>
     <div class="bar">${dl ? '<button class="btn ghost" id="bkout">Save a backup file</button>' : ''}<button class="btn line" id="bkin">Restore from a backup file</button><input type="file" id="bkfile" accept="application/json,.json" hidden></div></div>`;
@@ -742,15 +742,15 @@ function mergeBackup(j) {
 function saveBackupClaude() {
   if (!dl) return;
   const data = JSON.stringify({app:'viet-study', v:1, at:Date.now(), prog:S.prog, edits:S.edits, meta:S.meta});
-  dl.save({filename: 'viet-study-backup-' + today() + '.json', data}).then(() => toast('Backup saved.'), e => {
+  dl.save({filename: 'hoc-gi-backup-' + today() + '.json', data}).then(() => toast('Backup saved.'), e => {
     const c = e && e.code; if (c === 'declined') return;
-    toast(c === 'host_unavailable' ? "This app can't save files. Open Viet Study in a browser or on a computer to save a backup." : c === 'rate_limited' ? 'Try again in a moment.' : "Couldn't save a backup from this view.");
+    toast(c === 'host_unavailable' ? "This app can't save files. Open Học Gì in a browser or on a computer to save a backup." : c === 'rate_limited' ? 'Try again in a moment.' : "Couldn't save a backup from this view.");
   });
 }
 main.addEventListener('click', async e => {
   if (e.target.closest('#bkout')) return saveBackup();
   if (e.target.closest('#bkin')) return $('#bkfile').click();
-  if (e.target.closest('#dinstall') && desk) { try { const r = await desk.install.request(); if (r === 'installed') { DESK.install = 'installed'; toast('Installing Viet Study as a desktop app.'); } else if (r !== 'cancelled') toast("Couldn't install from this view."); } catch (err) { toast("Couldn't install from this view."); } V.home(); return; }
+  if (e.target.closest('#dinstall') && desk) { try { const r = await desk.install.request(); if (r === 'installed') { DESK.install = 'installed'; toast('Installing Học Gì as a desktop app.'); } else if (r !== 'cancelled') toast("Couldn't install from this view."); } catch (err) { toast("Couldn't install from this view."); } V.home(); return; }
   if (e.target.closest('#dopen') && desk && desk.install.open) { desk.install.open().catch(() => {}); return; }
   const b = e.target.closest('[data-desk] button');
   if (b && desk && DESK.inApp) {
@@ -767,7 +767,7 @@ main.addEventListener('click', async e => {
 main.addEventListener('change', async e => {
   if (e.target.id !== 'bkfile' || !e.target.files[0]) return;
   try { const n = mergeBackup(JSON.parse(await e.target.files[0].text())); toast(n ? `Restored. ${n} ${n === 1 ? 'item' : 'items'} updated.` : 'Nothing newer in that backup.'); route(); }
-  catch (err) { toast("That file isn't a Viet Study backup."); }
+  catch (err) { toast("That file isn't a Học Gì backup."); }
 });
 
 main.addEventListener('click', e => {
@@ -968,7 +968,7 @@ V.match = fresh => {
 /* Claude tutor */
 let C = {};
 V.coach = () => {
-  if (!sample) { main.innerHTML = `<div class="col"><h2>Claude tutor</h2><div class="box"><p>Claude tutor isn't part of the web app. Sentence practice, explanations, and photo import work in the Claude version of Viet Study.</p></div></div>`; return; }
+  if (!sample) { main.innerHTML = `<div class="col"><h2>Claude tutor</h2><div class="box"><p>Claude tutor isn't part of the web app. Sentence practice, explanations, and photo import work in the Claude version of Học Gì.</p></div></div>`; return; }
   main.innerHTML = `<div class="col">
     <h2>Sentence practice</h2><p class="mute">Claude writes an English sentence using words you've been studying. You translate it, Claude checks it for natural Saigon Vietnamese.</p>
     <div class="paper card" id="cs">${C.s ? `<div class="tag">Translate into Vietnamese · uses ${esc(C.s.words.join(', '))}</div><div class="mid" style="font-size:clamp(22px,4.5vw,30px);font-weight:700">${esc(C.s.en)}</div>` : '<div class="mid">Ready when you are.</div>'}</div>
@@ -1267,7 +1267,7 @@ V.add = () => {
   $('#one').onclick = () => editCard(null);
   $('#lgo').onclick = () => { const items = parseLines($('#lt').value), ok = items.filter(Boolean), bad = items.length - ok.length; const n = addMany(ok, $('#ltp').value); $('#lres').innerHTML = `<p>${n} added.${bad ? ` ${bad} ${bad === 1 ? 'line' : 'lines'} had no separator; try "Tidy messy notes".` : ''}${ok.length - n > 0 ? ` ${ok.length - n} already in the deck.` : ''}</p>`; if (n) $('#lt').value = ''; };
   $('#ltidy').onclick = async () => {
-    const el = $('#lres'), txt = $('#lt').value.trim(); if (!txt) return; if (!sample) { el.innerHTML = '<p class="mute">This needs the Claude version of Viet Study. Here, use Paste a list.</p>'; return; }
+    const el = $('#lres'), txt = $('#lt').value.trim(); if (!txt) return; if (!sample) { el.innerHTML = '<p class="mute">This needs the Claude version of Học Gì. Here, use Paste a list.</p>'; return; }
     el.innerHTML = '<p class="mute">Claude is sorting your notes…</p>';
     try { const r = await askJSON(`Turn these study notes into flashcard entries. Fix obvious missing tone marks only when certain. Return JSON {"entries": [{"vi": string, "en": string, "n": string (northern variant as "N: word", or ""), "p": string (part of speech for single words: one of ${POS.join(', ')}; "" for phrases)}]}\n\nNotes:\n${txt}`); A.items = r.entries || []; A.topic = $('#ltp').value; showPreview(el); }
     catch (e) { claudeErr(e, el); }
@@ -1275,7 +1275,7 @@ V.add = () => {
   $('#pgo').onclick = async () => {
     const el = $('#pres'), files = [...$('#pf').files].slice(0, 5);
     if (!files.length) { toast('Choose a photo first.'); return; }
-    if (!sample) { el.innerHTML = '<p class="mute">This needs the Claude version of Viet Study. Here, use Paste a list.</p>'; return; }
+    if (!sample) { el.innerHTML = '<p class="mute">This needs the Claude version of Học Gì. Here, use Paste a list.</p>'; return; }
     let lim = {}; try { lim = await sample.limits(); } catch (e) {}
     if (!lim.images) { el.innerHTML = '<p class="mute">Photo reading is not available here. Use Paste a list instead.</p>'; return; }
     el.innerHTML = `<p class="mute">Reading ${files.length} ${files.length === 1 ? 'photo' : 'photos'}…</p>`;

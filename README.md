@@ -1,4 +1,4 @@
-# Viet Study
+# Học Gì
 
 Vietnamese flashcards and practice for the Join In 1 and Join In 2 lessons. It runs in the browser, installs to a phone or laptop, and works offline.
 

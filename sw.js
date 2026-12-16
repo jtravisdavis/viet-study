@@ -1,5 +1,5 @@
-// Viet Study offline cache. The version changes whenever the app or the deck changes.
-const VERSION = 'viet-study-09f5f10a0a';
+// Học Gì offline cache. The version changes whenever the app or the deck changes.
+const VERSION = 'viet-study-1d76cb6a92';
 const SHELL = ['./', 'index.html', 'deck.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
