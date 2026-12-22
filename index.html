@@ -16,7 +16,7 @@
 <title>Học Gì</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Patrick+Hand&family=Noto+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a patient study partner; plain, direct, a little warm.
    IDEA: a Vietnamese school notebook (vở ô li): violet grid paper, red margin line, teacher's red pen.
@@ -28,7 +28,7 @@
 --vio:light-dark(#4b36c4,#a598ff);--vio-2:light-dark(#efecff,#29244f);--vio-3:light-dark(#9d8fe6,#6f63c9);--grid:light-dark(#e3defb,#2a2650);--red:light-dark(#d4213b,#ff6f82);--amber:light-dark(#a85f00,#ffbf5c);--line:light-dark(#dcd8ef,#332e5c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro","Noto Sans Thai Looped",system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--vio);outline-offset:2px}
@@ -52,7 +52,7 @@ button{cursor:pointer}
 :root[data-theme=dark] .top{background:#2a2160}:root[data-theme=light] .top{background:#4b36c4}
 </style>
 <header class="top">
-  <div class="row"><h1>Học Gì</h1><span class="sub">Vietnamese study · Join In 1 &amp; 2 · southern by default</span><span class="pill" id="sync">Saved on this device</span></div>
+  <div class="row"><h1>Học Gì</h1><button class="lchip" id="lchip" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="lsheet" aria-label="Study language: Vietnamese. Change language"><span class="lbadge" id="lcb" aria-hidden="true">VI</span><span id="lcn">Vietnamese</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="sub" id="sub">Vietnamese study · Join In 1 &amp; 2 · southern by default</span><span class="pill" id="sync">Saved on this device</span></div>
   <nav class="tabs" id="tabs">
     <a href="#">Home</a><a href="#review">Review</a><a href="#type">Type</a><a href="#listen">Listen</a><a href="#tones">Tones</a><a href="#build">Build</a><a href="#match">Match</a><a href="#drill">Drill</a><a href="#coach">Claude tutor</a><a href="#words">Words</a><a href="#add">Add</a><a href="#progress">Progress</a>
   </nav>
@@ -226,7 +226,58 @@ main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 .prow{grid-template-columns:96px minmax(0,1fr) 84px}
 }
 </style>
+<style>
+/* Study languages: a chip in the header opens a sheet (phone) or a popover (wider screens). Each language keeps the notebook and swaps the ink colour. */
+:root[data-lang=id]{--vio:light-dark(#0b716c,#62d3c9);--vio-2:light-dark(#e2f4f2,#14393b);--vio-3:light-dark(#6dbdb6,#3d8d88)}
+:root[data-lang=th]{--vio:light-dark(#a84808,#ffb574);--vio-2:light-dark(#fcecdb,#3e2a16);--vio-3:light-dark(#e2a273,#a9682f)}
+:root[data-lang=fil]{--vio:light-dark(#1b5cae,#93bdff);--vio-2:light-dark(#e5effc,#1a2d4c);--vio-3:light-dark(#82a9e0,#4875b6)}
+:root[data-lang=id] .top{background:light-dark(#09625d,#0e3a3b)}
+:root[data-lang=th] .top{background:light-dark(#94400a,#4a2b10)}
+:root[data-lang=fil] .top{background:light-dark(#1b5cae,#15305a)}
+/* Thai ink is orange, close to the amber of an "almost" answer, so that verdict turns olive in Thai. */
+:root[data-lang=th] :is(.warn,.syl.tone){color:light-dark(#6f6a00,#e6dc55)}
+/* In dark the three new inks are pale, so text on a filled button turns dark there. Vietnamese keeps its white. */
+:root:is([data-lang=id],[data-lang=th],[data-lang=fil]) :is(.btn:not(.ghost,.line,.red),.grades .g2,.grades .g2 small,.dot.known,.topic.on .chk){color:light-dark(#fff,#14122a)}
+.lchip{display:inline-flex;align-items:center;gap:8px;align-self:center;border:0;border-radius:99px;background:light-dark(rgba(0,0,0,.22),rgba(255,255,255,.18));color:#fff;font-weight:700;font-size:15px;padding:5px 12px 5px 5px;min-height:44px;white-space:nowrap}
+.lchip:hover,.lchip[aria-expanded=true]{background:light-dark(rgba(0,0,0,.35),rgba(255,255,255,.3))}
+.lchip:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lbadge{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#4b36c4;font-size:12px;font-weight:800;letter-spacing:.02em;flex:none}
+.lback{position:fixed;inset:0;z-index:45;display:none}
+.lback.show{display:block}
+.lsheet{position:absolute;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 44px rgba(10,8,30,.3);padding:8px;width:min(380px,calc(100vw - 24px));overflow-y:auto}
+.lsheet h2{font-size:13px;line-height:1.3;color:var(--mute);font-weight:600;margin:6px 10px}
+.lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:transparent;border-radius:12px;padding:9px 10px;min-height:60px}
+.lrow:hover{background:var(--grid)}
+.lrow[aria-current=true]{background:var(--vio-2);box-shadow:inset 0 0 0 2px var(--vio)}
+.lrow:disabled{opacity:.5;cursor:default}
+.lrow .lbadge{color:#fff}
+.lrow .ln{flex:1}
+.lrow .ln b{display:block;font-size:16px;line-height:1.25}
+.lrow .ln small{display:block;color:var(--mute);font-size:13px;line-height:1.3}
+.lrow .ld{font-size:13px;color:var(--mute);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lrow .ld b{display:block;color:var(--ink);font-size:14px}
+.also{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
+.tabs a[hidden]{display:none}
+@media(max-width:960px){.top .sub{display:none}.top .pill{margin-left:auto}}
+:root[data-lang=th] .big{line-height:1.4}:root[data-lang=th] .mid{line-height:1.5}:root[data-lang=th] .wrow .v,:root[data-lang=th] .pairs button.vi{line-height:1.6}
+.rom{display:block;font-size:.5em;font-weight:500;color:var(--mute);line-height:1.3;margin-top:4px}
+.mid .rom{font-size:.68em}
+.wrow .rom,.pairs .rom,.opts .rom{font-size:13px;margin-top:0}
+.unc{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:11px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-left:8px;white-space:nowrap;vertical-align:2px}
+.note .an{display:block;font-size:17px;opacity:.85}
+.note .icon,.wrow .n .icon{width:32px;height:32px;vertical-align:-8px;margin-right:6px}
+.note .icon svg,.wrow .n .icon svg{width:16px;height:16px}
+@media(max-width:600px){
+.top .row{row-gap:6px}
+.top h1{font-size:26px}
+.top .pill{order:3;flex-basis:100%;background:none;padding:0;font-size:12px;opacity:.85;white-space:normal}
+.lback.show{background:rgba(10,8,30,.5)}
+.lsheet{left:0!important;right:0;top:auto!important;bottom:0;width:auto;border-radius:18px 18px 0 0;border-width:1px 0 0;padding:10px 10px calc(14px + env(safe-area-inset-bottom));max-height:calc(100dvh - 12px)!important}
+.lrow{min-height:64px}
+}
+</style>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="box" id="mbox"></div></div>
+<div class="lback" id="lback"><div class="lsheet" id="lsheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="lsh"><h2 id="lsh">Study language</h2><div id="lrows"></div></div></div>
 
 <script>
 {
@@ -239,28 +290,80 @@ const midnight = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const rnd = a => a[Math.random() * a.length | 0];
 const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
-const playBtn = (vi, label) => `<button class="icon" data-say="${esc(vi)}" aria-label="${esc(label || 'Play audio')}">${ICON_PLAY}</button>`;
+const playBtn = (vi, label, vk) => `<button class="icon" data-say="${esc(vi)}"${vk ? ` data-sl="${esc(vk)}"` : ''} aria-label="${esc(label || 'Play audio')}">${ICON_PLAY}</button>`;
 
 const EXTRA = [{id:'mine',book:0,title:'My words'},{id:'g1',book:1,title:'Join In 1 glossary'},{id:'g2',book:2,title:'Join In 2 glossary'}];
 const DEF = {dir:'vi', newPerDay:15, goal:30, voice:'auto', rate:0.9, auto:true, off:[]};
 const S = {topics:[], seed:[], cards:[], byId:{}, prog:{}, edits:{}, meta:{settings:{...DEF}, days:{}}, db:null, uid:null, mode:'local'};
 let sample = null, tts = null, viVoice = null;
-const set = () => ({...DEF, ...(S.meta.settings || {})});
-const topicName = id => (S.topics.find(t => t.id === id) || {}).title || id;
+
+/* ---------- study languages ----------
+   Vietnamese is the first language and keeps every stored shape it always had. The others add to it:
+   - cards: one deck file each; topic ids start with the language code ("id-", "th-", "fil-"), which is how a card's language is known
+   - settings: Vietnamese at the top of meta.settings; each other language under meta.settings.langs[code]
+   - day stats: Vietnamese under "2026-12-21"; each other language under "code_2026-12-21"
+   - the language being studied is remembered on this device only ('onbai-lang') */
+const LANGS = {
+  vi: {name:'Vietnamese', word:'Vietnamese', ab:'Viet', own:'Tiếng Việt', hint:'southern by default', badge:'VI', ink:'#4b36c4', bcp:'vi', full:'Vietnamese', sub:'Vietnamese study · Join In 1 & 2 · southern by default', done:'Xong rồi!', ok:true},
+  id: {name:'Bahasa', word:'Indonesian', ab:'Indo', own:'Bahasa Indonesia', hint:'Malay shown when it differs', badge:'ID', ink:'#0b716c', bcp:'id', full:'Bahasa Indonesia', file:'deck-id.json', sub:'Bahasa Indonesia · Malay shown when it differs', done:'Selesai!', alt:'Malay', altBcp:'ms', no:['tones']},
+  th: {name:'Thai', word:'Thai', ab:'Thai', own:'ภาษาไทย', hint:'script with romanization', badge:'TH', ink:'#a84808', bcp:'th', full:'Thai', file:'deck-th.json', sub:'Thai · script with romanization', done:'เสร็จแล้ว!', rom:true, no:['tones', 'build']},
+  fil: {name:'Filipino', word:'Filipino', ab:'Fil', own:'Tagalog and Bisaya', hint:'both on every card', badge:'PH', ink:'#1b5cae', bcp:'fil', full:'Filipino (Tagalog and Bisaya, which is Cebuano)', file:'deck-fil.json', sub:'Filipino · Tagalog and Bisaya on every card', done:'Tapos na!', sides:{tl:'Tagalog', ceb:'Bisaya'}, no:['tones']}};
+const ORDER = ['vi', 'id', 'th', 'fil'];
+let LANG = 'vi';
+try { const l = localStorage.getItem('onbai-lang'); if (LANGS[l]) LANG = l; } catch (e) {}
+const LG = () => LANGS[LANG];
+S.all = []; S.topicsAll = [];
+const langOf = c => { const t = String(c.t || ''); return t.startsWith('id-') ? 'id' : t.startsWith('th-') ? 'th' : t.startsWith('fil-') ? 'fil' : 'vi'; };
+const LKEYS = ['dir', 'newPerDay', 'goal', 'off', 'side', 'rom'];
+const gset = () => ({...DEF, ...(S.meta.settings || {})});
+const setOf = l => { const g = gset(); if (l === 'vi') return g; const mine = (g.langs || {})[l], s = {...g, dir:DEF.dir, newPerDay:DEF.newPerDay, goal:DEF.goal, off:[], side:'tl', rom:'front', ...(mine && typeof mine === 'object' ? mine : {})}; if (!Array.isArray(s.off)) s.off = []; return s; };
+const set = () => setOf(LANG);
+function putSet(patch) {
+  const g = gset();
+  if (LANG === 'vi') S.meta.settings = {...g, ...patch};
+  else { const old = (g.langs || {})[LANG], mine = {...(old && typeof old === 'object' ? old : {})}, top = {}; for (const [k, v] of Object.entries(patch)) (LKEYS.includes(k) ? mine : top)[k] = v; S.meta.settings = {...g, ...top, langs:{...(g.langs || {}), [LANG]: mine}}; }
+  putMeta();
+}
+const DRE = /^\d{4}-\d\d-\d\d$/;
+const dkeyOf = (l, d) => l === 'vi' ? d : l + '_' + d;
+const dkey = d => dkeyOf(LANG, d);
+const dayEntries = () => { const pre = LANG === 'vi' ? '' : LANG + '_', out = []; for (const [k, v] of Object.entries(S.meta.days)) { if (!k.startsWith(pre)) continue; const d = k.slice(pre.length); if (DRE.test(d)) out.push([d, v]); } return out; };
+const tname = () => LG().sides ? LG().sides[set().side === 'ceb' ? 'ceb' : 'tl'] : LG().word;
+const aWord = () => (/^[aeiou]/i.test(tname()) ? 'an ' : 'a ') + tname();
+const okView = v => !(LG().no || []).includes(v);
+const mineId = () => LANG === 'vi' ? 'mine' : LANG + '-mine';
+const spk = c => (c.ok && c.ok[0]) || c.vi;
+/* Thai answers from Claude come as script followed by "(romanization)": speak and match the script only. Other languages pass through untouched. */
+const sayable = s => LG().rom ? String(s ?? '').replace(/\s*\([^)]*\)\s*$/, '') : s;
+const formName = c => c.same ? 'Tagalog and Bisaya' : LG().sides[c.mono === 'ceb' || c.sw ? 'ceb' : 'tl'];
+const topicName = id =>(S.topics.find(t => t.id === id) || {}).title || id;
 
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 2600); }
 
 /* ---------- cards ---------- */
 const kindOf = vi => /[?!.]/.test(vi) || vi.trim().split(/\s+/).length >= 3 ? 'phrase' : 'word';
+const XK = ['alt', 'an', 'r', 'u', 'same', 'mono'];
 function rebuild() {
   const out = [], seen = new Set();
   for (const c of S.seed) {
     seen.add(c.id); const e = S.edits[c.id];
     if (e && e.del) continue;
-    if (e) { const o = {...c}; for (const k of ['vi','en','n','t','p','star']) if (e[k] != null) o[k] = e[k]; out.push(o); } else out.push(c);
+    if (e) { const o = {...c}; for (const k of ['vi','en','n','t','p','star', ...XK]) if (e[k] != null) o[k] = e[k]; if (o.vi !== c.vi) delete o.ok; if (o.alt !== c.alt) delete o.altok; out.push(o); } else out.push(c);
   }
-  for (const [id, e] of Object.entries(S.edits)) if (e && e.custom && !e.del && !seen.has(id) && e.vi) out.push({id, t:e.t || 'mine', vi:e.vi, en:e.en || '', n:e.n || '', p:e.p || '', star:!!e.star, k:kindOf(e.vi)});
-  S.cards = out; S.byId = Object.fromEntries(out.map(c => [c.id, c]));
+  for (const [id, e] of Object.entries(S.edits)) if (e && e.custom && !e.del && !seen.has(id) && e.vi) { const o = {id, t:e.t || 'mine', vi:e.vi, en:e.en || '', n:e.n || '', p:e.p || '', star:!!e.star, k:kindOf(e.vi)}; for (const k of XK) if (e[k]) o[k] = e[k]; out.push(o); }
+  S.all = out; S.rawById = Object.fromEntries(out.map(c => [c.id, c])); scope();
+}
+/* Narrow everything to the language being studied. The views below only ever see S.cards and S.topics, so they need no language checks of their own. */
+function scope() {
+  S.topics = S.topicsAll.filter(t => (t.lang || 'vi') === LANG);
+  let cs = S.all.filter(c => langOf(c) === LANG);
+  for (const id of new Set(cs.map(c => c.t))) if (!S.topics.some(t => t.id === id)) S.topics.push({id, book:0, title:'Other cards', lang:LANG});
+  if (LG().sides && set().side === 'ceb') cs = cs.map(c => c.alt && !c.same && !c.mono ? {...c, vi:c.alt, alt:c.vi, ok:c.altok, altok:c.ok, u: c.u === 'vi' ? 'alt' : c.u === 'alt' ? 'vi' : c.u, sw:1} : c);
+  S.cards = cs; S.byId = Object.fromEntries(cs.map(c => [c.id, c]));
+}
+function langStat(l) {
+  const st = setOf(l), now = Date.now(), cs = S.all.filter(c => langOf(c) === l), on = cs.filter(c => !st.off.includes(c.t)), d = S.meta.days[dkeyOf(l, today())] || {};
+  return {due: on.filter(c => S.prog[c.id] && S.prog[c.id].due <= now).length, fresh: Math.min(Math.max(0, st.newPerDay + (d.bonus || 0) - (d.n || 0)), on.filter(c => !S.prog[c.id]).length), total: cs.length, started: cs.some(c => S.prog[c.id])};
 }
 const active = () => { const off = set().off || []; return S.cards.filter(c => !off.includes(c.t)); };
 const status = c => { const p = S.prog[c.id]; if (!p) return 'new'; return p.ivl >= 21 ? 'known' : 'learning'; };
@@ -310,20 +413,37 @@ function syDirty() {
   SY.seq++; if (!SY.dirty) { SY.dirty = true; SY.since = Date.now(); lsSet(SY.k.dirty, '1'); }
   if (SY.token && SY.started && !SY_FATAL.includes(SY.code)) sySoon(Math.max(0, Math.min(20000, 120000 - (Date.now() - (SY.since || Date.now())))));
 }
+const syIsObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+/* Settings merge, key by key: a setting changed on this device since the last sync keeps its value, every other setting takes the other device's value, and nothing is ever removed.
+   "langs" is merged one language at a time, then one setting at a time. lv: 0 = settings, 1 = settings.langs, 2 = one language. */
+function syM3(b, l, r, lv) {
+  const o = {...l};
+  for (const [k, rv] of Object.entries(r)) {
+    if (rv === undefined || (rv === null && k in l)) continue;  // an empty value never replaces one this device has
+    if (((lv === 0 && k === 'langs') || lv === 1) && syIsObj(rv) && (!(k in l) || syIsObj(l[k]))) o[k] = syM3(syIsObj(b[k]) ? b[k] : {}, l[k] || {}, rv, lv + 1);
+    else if (!(k in l) || stable(l[k]) === stable(b[k])) o[k] = rv;
+  }
+  return o;
+}
 function syMerge(remote) {
   const base = lsObj(SY.k.base), first = !base.days, tomb = lsObj(SY.k.tomb), prog = {...S.prog}, edits = {...S.edits}; let changed = false;
   for (const [id, p] of Object.entries(remote.prog || {})) { if (!p || typeof p !== 'object' || (tomb[id] && (p.last || 0) <= tomb[id])) continue; if (!prog[id] || (p.last || 0) > (prog[id].last || 0)) { prog[id] = p; changed = true; } }
   for (const [id, e] of Object.entries(remote.edits || {})) { if (!e || typeof e !== 'object') continue; if (!edits[id] || (e.at || 0) > (edits[id].at || 0)) { edits[id] = e; changed = true; } }
   const rd = (remote.meta && remote.meta.days) || {}, bd = base.days || {}, ld = S.meta.days || {}, days = {};
   for (const d of new Set([...Object.keys(rd), ...Object.keys(ld)])) {
-    if (!/^\d{4}-\d\d-\d\d$/.test(d)) continue;
+    if (!/^([a-z]+_)?\d{4}-\d\d-\d\d$/.test(d)) continue;  // plain dates are Vietnamese; "id_2026-12-21" is another language's day
     const r = rd[d] || {}, l = ld[d] || {}, b = bd[d] || {}, o = {};
     for (const k of ['r', 'n']) { const v = first ? Math.max(r[k] || 0, l[k] || 0) : (r[k] || 0) + Math.max(0, (l[k] || 0) - (b[k] || 0)); if (v) o[k] = v; }
     const bonus = Math.max(r.bonus || 0, l.bonus || 0); if (bonus) o.bonus = bonus;
     if (Object.keys(o).length) days[d] = o;
   }
   let settings = S.meta.settings || {}; const rs = remote.meta && remote.meta.settings;
-  if (rs && typeof rs === 'object' && stable(rs) !== stable(settings) && (base.settings === undefined || base.settings === stable(settings))) { settings = rs; changed = true; }
+  if (syIsObj(rs)) {
+    let bs = settings;  // first sync on this device: the other device's settings win
+    if (base.settings !== undefined) { bs = {}; try { const j = JSON.parse(base.settings); if (syIsObj(j)) bs = j; } catch (e) {} }
+    const m = syM3(bs, settings, rs, 0);
+    if (stable(m) !== stable(settings)) { settings = m; changed = true; }
+  }
   if (stable(days) !== stable(ld)) changed = true;
   if (changed) { SY.quiet = true; try { S.prog = prog; S.edits = edits; S.meta = {...S.meta, days, settings}; rebuild(); saveLocal(); } finally { SY.quiet = false; } }
   return changed;
@@ -335,13 +455,14 @@ async function syOnce() {
     const text = j.content ? syDec(j.content) : syDec((await syFetch('GET', '/repos/' + SY.repo + '/git/blobs/' + j.sha)).content);
     try { remote = JSON.parse(text); } catch (e) { throw syErr('bad_remote'); }
     if (!remote || typeof remote !== 'object' || remote.app !== 'viet-study' || !remote.prog || typeof remote.prog !== 'object') throw syErr('bad_remote');
-    if (remote.v !== 1) throw syErr(remote.v > 1 ? 'newer' : 'bad_remote');
+    if (remote.v !== 1 && remote.v !== 2) throw syErr(remote.v > 2 ? 'newer' : 'bad_remote');  // 2 = may hold the other languages; copies of the app from before them stop here
   } catch (e) {
     if (e.code !== 'not_found') throw e;
     try { await syFetch('GET', '/repos/' + SY.repo); } catch (e2) { throw e2.code === 'not_found' ? syErr('no_repo') : e2; }
   }
   const changed = remote ? syMerge(remote) : false;
-  const out = {app:'viet-study', v:1, at:Date.now(), prog:S.prog, edits:S.edits, meta:{settings:S.meta.settings || {}, days:S.meta.days || {}}};
+  if (remote) { const rm = remote.meta || {}, pb = lsObj(SY.k.base); if (changed) flushLocal(); lsSet(SY.k.base, JSON.stringify({settings: syIsObj(rm.settings) ? stable(rm.settings) : pb.settings, days: rm.days || {}})); }  // this device now holds everything in the copy it just read, so that copy is the base if the write below fails
+  const out = {app:'viet-study', v:2, at:Date.now(), prog:S.prog, edits:S.edits, meta:{settings:S.meta.settings || {}, days:S.meta.days || {}}};
   const same = remote && stable([remote.prog, remote.edits || {}, (remote.meta || {}).days || {}, (remote.meta || {}).settings || {}]) === stable([out.prog, out.edits, out.meta.days, out.meta.settings]);
   const body = same ? null : {message: 'Sync from ' + syDevice(), content: syEnc(JSON.stringify(out)), ...(sha ? {sha} : {})};
   const snap = JSON.stringify({settings: stable(out.meta.settings), days: out.meta.days});
@@ -428,7 +549,7 @@ function syStart() {
 
 const LS = 'onbai-v1';
 function loadLocal() { try { const j = JSON.parse(localStorage.getItem(LS) || '{}'); S.prog = j.prog || {}; S.edits = j.edits || {}; if (j.meta) S.meta = j.meta; } catch (e) {} }
-function saveLocal() { syDirty(); clearTimeout(saveLocal.t); saveLocal.t = setTimeout(() => { try { localStorage.setItem(LS, JSON.stringify({prog:S.prog, edits:S.edits, meta:S.meta})); } catch (e) {} }, 300); }
+function saveLocal() { syDirty(); saveLocal.d = true; clearTimeout(saveLocal.t); saveLocal.t = setTimeout(() => flushLocal(), 300); }
 let chain = Promise.resolve();
 function q(fn, tries = 0) {
   chain = chain.then(fn).catch(e => {
@@ -473,7 +594,7 @@ async function connect() {
     metaRef().onSnapshot(snap => {
       if (snap.exists) { const d = snap.data(); S.meta = {settings:{...DEF, ...(d.settings || {})}, days:{...(d.days || {})}}; }
       else if (!snap.metadata.fromCache) putMeta();
-      saveLocal(); mark('m', snap); refresh();
+      scope(); saveLocal(); mark('m', snap); refresh();
     }, onErr);
   } catch (e) { setSync('local'); }
 }
@@ -494,13 +615,13 @@ function next(p, g) {
   p.last = now; return p;
 }
 const fmtIvl = d => d <= 0 ? 'again soon' : d < 14 ? d + 'd' : d < 60 ? Math.round(d / 7) + 'w' : Math.round(d / 30) + 'mo';
-function dayStat() { return S.meta.days[today()] || {r:0, n:0}; }
-function logDay(isNew) { const d = {...dayStat()}; d.r = (d.r || 0) + 1; if (isNew) d.n = (d.n || 0) + 1; S.meta.days = {...S.meta.days, [today()]: d}; putMeta(); deskSoon(); }
+function dayStat() { return S.meta.days[dkey(today())] || {r:0, n:0}; }
+function logDay(isNew) { const d = {...dayStat()}; d.r = (d.r || 0) + 1; if (isNew) d.n = (d.n || 0) + 1; S.meta.days = {...S.meta.days, [dkey(today())]: d}; putMeta(); deskSoon(); }
 function grade(c, g) { const isNew = !S.prog[c.id]; S.prog = {...S.prog, [c.id]: next(S.prog[c.id], g)}; putProg(c.id); logDay(isNew); }
 function knowIt(c) { const p = {ivl:21, ease:2.6, reps:3, lapses:0, due:midnight() + 21 * DAY, last:Date.now()}; const isNew = !S.prog[c.id]; S.prog = {...S.prog, [c.id]: p}; putProg(c.id); logDay(isNew); }
 function miss(c) { const p = S.prog[c.id] ? {...S.prog[c.id]} : {ivl:0, ease:2.5, reps:0, lapses:0}; p.due = Date.now(); p.reps = 0; p.ivl = 0; p.last = Date.now(); p.lapses = (p.lapses || 0) + 1; S.prog = {...S.prog, [c.id]: p}; putProg(c.id); }
 function practiced(c) { logDay(false); }
-function streak() { let n = 0; const d = new Date(); if (!(S.meta.days[ymd(d)] || {}).r) d.setDate(d.getDate() - 1); while ((S.meta.days[ymd(d)] || {}).r) { n++; d.setDate(d.getDate() - 1); } return n; }
+function streak() { let n = 0; const d = new Date(); if (!(S.meta.days[dkey(ymd(d))] || {}).r) d.setDate(d.getDate() - 1); while ((S.meta.days[dkey(ymd(d))] || {}).r) { n++; d.setDate(d.getDate() - 1); } return n; }
 function dueList() { const now = Date.now(); return active().filter(c => S.prog[c.id] && S.prog[c.id].due <= now).sort((a, b) => S.prog[a.id].due - S.prog[b.id].due); }
 function newLeft() { const d = dayStat(); return Math.max(0, set().newPerDay + (d.bonus || 0) - (d.n || 0)); }
 function newList() { return active().filter(c => !S.prog[c.id]).slice(0, newLeft()); }
@@ -529,6 +650,23 @@ function gradeOne(input, ans) {
 }
 function check(input, vi) { const alts = vi.split('/').map(s => s.trim()).filter(Boolean); let best = null; for (const a of alts) { const r = gradeOne(input, a); if (!best || r.score > best.score) best = r; } return best; }
 const showSyl = U => U.map(u => `<span class="syl ${u.s === 'ok' ? '' : u.s}">${esc(u.raw)}</span>`).join('');
+/* Typed answers in the other languages: no tone logic. Exact (ignoring case, punctuation and spacing) is right; one slip in a longer answer is "almost". Thai also takes the romanization. */
+const cleanX = s => String(s).normalize('NFC').toLowerCase().replace(/[.,!?;:"“”…()‘’'`\-]/g, ' ').replace(/\s+/g, ' ').trim();
+function lev(a, b) { const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 3; let p = Array.from({length: n + 1}, (x, j) => j); for (let i = 1; i <= m; i++) { const c = [i]; for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[n]; }
+function checkCard(input, c) {
+  if (LANG === 'vi') return check(input, c.vi);
+  const forms = (c.ok && c.ok.length ? c.ok : c.vi.split(' / ')).concat(c.r ? [c.r] : []).map(s => String(s).trim()).filter(Boolean);
+  const u = cleanX(input), sq = s => strip(cleanX(s)).replace(/ /g, '');
+  let best = null;
+  for (const f of forms) {
+    const a = cleanX(f), ua = sq(input), aa = sq(f);
+    const score = u.replace(/ /g, '') === a.replace(/ /g, '') || (c.r && ua === aa && aa === sq(c.r)) ? 2 : ua === aa || (aa.length >= 8 && lev(ua, aa) === 1) ? 1 : 0;
+    if (!best || score > best.score) { const aw = a.split(' '); best = {v: ['wrong', 'tones', 'ok'][score], score, U: u.split(' ').filter(Boolean).map((w, i) => ({raw:w, s: score === 2 || aw[i] === w ? 'ok' : aw.includes(w) ? 'tone' : 'bad'}))}; }
+  }
+  if (best && best.score === 2 && c.alt && !LG().sides && u === cleanX(c.alt) && !forms.some(f => cleanX(f) === u)) { best.score = 1; best.v = 'tones'; best.U.forEach(x => { x.s = 'tone'; }); }
+  return best || {v:'wrong', U:[], score:0};
+}
+const almost = () => LANG === 'vi' ? 'Right words, check the tone marks' : 'Almost. Check the spelling';
 function placeTone(b, t) {
   if (!t) return b;
   const ch = [...b], V = 'aăâeêioôơuưy', isV = c => V.includes(c.toLowerCase());
@@ -546,22 +684,38 @@ function placeTone(b, t) {
 }
 
 /* ---------- audio ---------- */
-function loadVoices() { try { const vs = speechSynthesis.getVoices(); viVoice = vs.find(v => /^vi/i.test(v.lang)) || null; } catch (e) { viVoice = null; } }
+const VRE = {id:/^id/i, ms:/^ms/i, th:/^th/i, fil:/^(fil|tl)/i}, VO = {}, VNAME = {vi:'Vietnamese', id:'Indonesian', ms:'Malay', th:'Thai', fil:'Filipino'};
+function loadVoices() { try { const vs = speechSynthesis.getVoices(); viVoice = vs.find(v => /^vi/i.test(v.lang)) || null; for (const k in VRE) VO[k] = vs.find(v => VRE[k].test(v.lang)) || null; } catch (e) { viVoice = null; } }
 try { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {}
-async function say(text) {
+/* The device voice for a language key. Malay falls back to the Indonesian voice; Bisaya is read with the Filipino one. */
+const voiceOf = k => k === 'vi' ? viVoice : VO[k] || (k === 'ms' ? VO.id : null) || null;
+async function say(text, vk) {
+  vk = VNAME[vk] ? vk : LG().bcp;
   text = text.replace(/\.\.\./g, ', ').replace(/\//g, ', ');
-  const v = set().voice, rate = set().rate;
-  if (v !== 'claude' && viVoice) {
-    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = viVoice; u.lang = viVoice.lang; u.rate = rate; speechSynthesis.speak(u); return; } catch (e) {}
+  const v = set().voice, rate = set().rate, dv = voiceOf(vk);
+  if (dv) {
+    try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.voice = dv; u.lang = dv.lang; u.rate = rate; speechSynthesis.speak(u); return; } catch (e) {}
   }
-  if (tts) { try { await tts.speak(text, {language:'vi', rate:Math.max(0.7, Math.min(1.5, rate))}); } catch (e) { if (e && e.code === 'not_granted') { tts = null; toast('Claude voice is turned off for this page.'); } } return; }
-  if (!say.warned) { say.warned = true; toast('No Vietnamese voice found on this device.'); }
+  if (tts) { try { await tts.speak(text, {language:vk, rate:Math.max(0.7, Math.min(1.5, rate))}); } catch (e) { if (e && e.code === 'not_granted') { tts = null; toast('Claude voice is turned off for this page.'); } } return; }
+  say.warned = say.warned || {};
+  if (!say.warned[vk]) { say.warned[vk] = true; toast(`No ${VNAME[vk]} voice found on this device.`); }
 }
-document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) say(b.dataset.say); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) say(b.dataset.say, b.dataset.sl); });
 
 /* ---------- Claude ---------- */
 const TUTOR = 'You are a Vietnamese tutor for an American adult who lives in Ho Chi Minh City (District 7) and takes classes at VLS (Vietnamese Language Studies) using the Join In 1 and Join In 2 textbooks. Default to southern (Saigon) Vietnamese and say when the North says or pronounces something differently. Keep Vietnamese spelled with every tone mark. Be direct and concise. No markdown.';
-async function askJSON(prompt, opts = {}) { if (!sample) throw {code:'not_available'}; return sample.json(TUTOR + '\n\n' + prompt, opts); }
+const TUTORS = {vi: TUTOR,
+  id: 'You are a Bahasa Indonesia tutor for an American adult who is building everyday vocabulary. Default to standard Indonesian as it is actually spoken, note when a form is casual, and say when Malaysian Malay says or spells something differently. Be direct and concise. No markdown.',
+  th: 'You are a Thai tutor for an American adult who is a beginner. Use the male polite forms (ผม, ครับ). Write Thai in Thai script and follow each Thai word or sentence with a simple romanization in parentheses. Point out tones that change meaning. Be direct and concise. No markdown.',
+  fil: 'You are a tutor for an American adult who is a beginner in two Philippine languages at once: Tagalog (Filipino) and Bisaya (Cebuano). Always give both the Tagalog and the Bisaya form, labelled, and say plainly when the two are the same word. Be direct and concise. No markdown.'};
+const tutor = () => TUTORS[LANG];
+/* What changes from language to language in the prompts. Vietnamese keeps its original wording. */
+const XP = {
+  vi: {ex:'2 or 3 short southern examples', vk:'north', vq:'how the North differs, or ""', vl:'North', tip:'a tone or memory tip, 1 sentence', learner:'a Join In 1-2 learner', trans:'natural southern Vietnamese translation', fb:'point out tone-mark and word-order mistakes', vc:'northern difference if relevant, else ""'},
+  id: {ex:'2 or 3 short everyday Indonesian examples', vk:'variant', vq:'how Malaysian Malay says or spells it differently, or ""', vl:'Malay', tip:'a memory tip or a false friend to watch for, 1 sentence', learner:'a beginner', trans:'natural everyday Indonesian translation', fb:'point out word-choice and affix mistakes', vc:'how Malaysian Malay would say it if that differs, else ""'},
+  th: {ex:'2 or 3 short examples; put Thai script in "vi" followed by its romanization in parentheses', vk:'variant', vq:'a casual variant worth knowing, or ""', vl:'Also', tip:'a tone or memory tip, 1 sentence', learner:'a beginner', trans:'natural Thai translation in Thai script followed by its romanization in parentheses', fb:'point out word-order and particle mistakes; the learner may answer in romanization', vc:'a casual variant if relevant, else ""'},
+  fil: {ex:'2 or 3 short examples; put the Tagalog in "vi" and add "alt" with the same sentence in Bisaya', vk:'variant', vq:'how Tagalog and Bisaya differ here, or "" if they are the same', vl:'Tagalog and Bisaya', tip:'a memory tip, 1 sentence', learner:'a beginner', trans:'', fb:'point out word-order and marker mistakes', vc:'how the other of the two languages would say it, else ""'}};
+async function askJSON(prompt, opts = {}) { if (!sample) throw {code:'not_available'}; return sample.json(tutor() + '\n\n' + prompt, opts); }
 function claudeErr(e, el) {
   const c = e && e.code;
   el.innerHTML = `<p class="bad">${c === 'rate_limited' ? 'Claude is busy. Try again in a minute.' : c === 'not_granted' ? 'Claude access is turned off for this page.' : 'Claude could not answer that. Try again.'}</p>`;
@@ -571,8 +725,9 @@ async function explain(c, el) {
   if (!sample) { el.innerHTML = '<p class="mute">Claude explanations work in the Claude version of Học Gì.</p>'; return; }
   el.innerHTML = '<p class="mute">Asking Claude…</p>';
   try {
-    const r = await askJSON(`Explain this flashcard. Vietnamese: "${c.vi}". English: "${c.en}". ${c.n ? 'Note: ' + c.n + '.' : ''}\nReturn JSON {"meaning": string, "usage": string (when and with whom to use it, 1-2 sentences), "examples": [{"vi": string, "en": string}] (2 or 3 short southern examples), "north": string (how the North differs, or ""), "tip": string (a tone or memory tip, 1 sentence)}`);
-    el.innerHTML = `<div class="box"><h3>${esc(c.vi)}</h3><p>${esc(r.meaning)}</p><p class="mute">${esc(r.usage)}</p>${(r.examples || []).map(x => `<div class="ex">${playBtn(x.vi)} <b>${esc(x.vi)}</b><br><span class="mute">${esc(x.en)}</span></div>`).join('')}${r.north ? `<p class="note">North: ${esc(r.north)}</p>` : ''}${r.tip ? `<p class="small mute">Tip: ${esc(r.tip)}</p>` : ''}</div>`;
+    const x = XP[LANG], more = LG().sides ? (c.same ? 'Tagalog and Bisaya share this word. ' : c.alt ? `${formName({...c, sw:!c.sw, mono:''})}: "${c.alt}". ` : '') : c.r ? `Romanization: "${c.r}". ` : c.alt ? `Malay form on the card: "${c.alt}". ` : '';
+    const r = await askJSON(`Explain this flashcard. ${LG().sides ? formName(c) : LG().word}: "${c.vi}". ${more}English: "${c.en}". ${c.n ? 'Note: ' + c.n + '.' : ''}\nReturn JSON {"meaning": string, "usage": string (when and with whom to use it, 1-2 sentences), "examples": [{"vi": string, "en": string}] (${x.ex}), "${x.vk}": string (${x.vq}), "tip": string (${x.tip})}`);
+    el.innerHTML = `<div class="box"><h3>${esc(c.vi)}</h3><p>${esc(r.meaning)}</p><p class="mute">${esc(r.usage)}</p>${(r.examples || []).map(e => `<div class="ex">${playBtn(sayable(e.vi))} <b>${esc(e.vi)}</b>${e.alt ? `<br><b>${esc(e.alt)}</b>` : ''}<br><span class="mute">${esc(e.en)}</span></div>`).join('')}${r[x.vk] ? `<p class="note">${esc(x.vl)}: ${esc(r[x.vk])}</p>` : ''}${r.tip ? `<p class="small mute">Tip: ${esc(r.tip)}</p>` : ''}</div>`;
   } catch (e) { claudeErr(e, el); }
 }
 
@@ -581,7 +736,7 @@ let view = '';
 const V = {};
 function route() {
   view = (location.hash || '#').slice(1) || 'home';
-  if (!V[view]) view = 'home';
+  if (!V[view] || !okView(view)) view = 'home';
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', (a.getAttribute('href').slice(1) || 'home') === view));
   { const g = ['home', 'review', 'progress', 'words'].includes(view) ? view : 'practice'; document.querySelectorAll('#dock a').forEach(a => { const on = a.dataset.g === g; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
   if (!S.seed.length) return;
@@ -590,8 +745,77 @@ function route() {
 }
 function refresh() { if (!S.seed.length) return; if (view === 'home' || view === 'words' || view === 'progress') V[view](false); deskSoon(); }
 window.addEventListener('hashchange', route);
-const cardHead = (c, label) => `<div class="tag">${esc(label)} · ${esc(topicName(c.t))}${c.p ? ' ' + posTag(c) : ''}</div>`;
-const noteLine = c => c.n ? `<div class="note">${esc(c.n)}</div>` : '';
+const cardHead = (c, label) => `<div class="tag">${esc(label)} · ${esc(topicName(c.t))}${LG().sides ? ' · ' + esc(formName(c)) : ''}${c.p ? ' ' + posTag(c) : ''}</div>`;
+/* The card's text as HTML. Thai adds its romanization: always once the answer is showing, and beside the prompt too unless that is switched off. */
+const viH = (c, shown) => esc(c.vi) + (c.r && (shown || set().rom !== 'back') ? `<span class="rom">${esc(c.r)}</span>` : '');
+const UNC = '<span class="unc" title="Added by Claude. Not checked by you or a native speaker yet.">unchecked</span>';
+/* The line that says how the other variety differs: Malay under an Indonesian card, the other of Tagalog and Bisaya under a Filipino one. */
+function varLine(c) {
+  const g = LG();
+  if (g.alt) return c.alt ? `<div class="note">${playBtn(c.alt, 'Play the ' + g.alt, g.altBcp)}${esc(g.alt)}: ${esc(c.alt)}${c.u === 'alt' ? UNC : ''}${c.an ? `<span class="an">${esc(c.an)}</span>` : ''}</div>` : c.an ? `<div class="note">${esc(g.alt)}: ${esc(c.an)}${c.u === 'alt' ? UNC : ''}</div>` : '';
+  if (!g.sides) return '';
+  const other = formName({...c, sw:!c.sw, mono:''}), mine = c.u === 'vi' ? `<div class="small mute">The ${esc(formName(c))} on this card is from Claude and not checked yet.</div>` : '';
+  if (c.same) return `<div class="note">Same word in Tagalog and Bisaya${c.u ? UNC : ''}</div>`;
+  if (c.alt) return `<div class="note">${playBtn(c.alt, 'Play the ' + other)}${esc(other)}: ${esc(c.alt)}${c.u === 'alt' ? UNC : ''}</div>` + mine;
+  return `<div class="small mute">${esc(formName(c))} only so far. Add the ${esc(c.mono === 'ceb' ? 'Tagalog' : 'Bisaya')} in Edit.</div>` + mine;
+}
+const noteLine = c => varLine(c) + (c.n ? `<div class="note">${esc(c.n)}</div>` : '');
+const none = msg => { main.innerHTML = `<div class="col"><div class="paper card empty"><p class="mid">${esc(msg)}</p><div class="bar" style="justify-content:center"><a class="btn" href="#add" style="text-decoration:none">Add words</a><a class="btn ghost" href="#review" style="text-decoration:none">Review</a></div></div></div>`; };
+const busy = () => $('#modal').classList.contains('show') || $('#lback').classList.contains('show') || document.activeElement === $('#lchip');
+function varShort(c) {
+  const g = LG();
+  if (g.alt) return c.alt || c.an ? `${esc(g.alt)}: ${esc(c.alt || c.an)}${c.u === 'alt' ? UNC : ''}` : '';
+  if (!g.sides) return '';
+  if (c.same) return 'Same in Tagalog and Bisaya' + (c.u ? UNC : '');
+  return c.alt ? `${esc(formName({...c, sw:!c.sw, mono:''}))}: ${esc(c.alt)}${c.u === 'alt' ? UNC : ''}${c.u === 'vi' ? ` · ${esc(formName(c))}${UNC}` : ''}` : `${esc(formName(c))} only${c.u ? UNC : ''}`;
+}
+
+/* ---------- switching the study language ---------- */
+function resetSessions() { R = null; T = null; L = {mode:'pick'}; TN = null; B = null; M = null; C = {}; D = null; W = {q:'', t:'', st:'', p:'', n:80}; A = {items:null}; }
+function applyLang() {
+  const g = LG();
+  document.documentElement.dataset.lang = LANG;
+  { const tc = {"vi":["#4b36c4","#2a2160"],"id":["#09625d","#0e3a3b"],"th":["#94400a","#4a2b10"],"fil":["#1b5cae","#15305a"]}[LANG]; if (tc) document.querySelectorAll('meta[name="theme-color"]').forEach((m, i) => { if (tc[i]) m.content = tc[i]; }); }
+  $('#lcb').textContent = g.badge; $('#lcb').style.color = g.ink; $('#lcn').textContent = g.name; $('#sub').textContent = g.sub;
+  $('#lchip').setAttribute('aria-label', `Study language: ${g.name}. Change language`);
+  document.querySelectorAll('#tabs a').forEach(a => { const v = a.getAttribute('href').slice(1); a.hidden = !!v && !okView(v); });
+}
+function setLang(l) {
+  if (!LANGS[l] || !LANGS[l].ok || l === LANG) return;
+  LANG = l; try { localStorage.setItem('onbai-lang', l); } catch (e) {}
+  try { speechSynthesis.cancel(); } catch (e) {}
+  $('#modal').classList.remove('show');
+  const keep = ['#lt', '#qa'].map(sel => [sel, $(sel) ? $(sel).value : '']);
+  scope(); resetSessions(); applyLang(); DESK.last = null; deskSoon();
+  toast(`Now studying ${LG().name}.`);
+  if (okView(view)) route(); else go('#');
+  keep.forEach(([sel, v]) => { if (v && $(sel)) $(sel).value = v; });
+  window.scrollTo(0, 0);
+}
+function sheetRows() {
+  return ORDER.map(l => { const g = LANGS[l], s = g.ok ? langStat(l) : null;
+    return `<button class="lrow" type="button" data-lang="${l}" ${l === LANG ? 'aria-current="true"' : ''} ${g.ok ? '' : 'disabled'}><span class="lbadge" style="background:${g.ink}" aria-hidden="true">${g.badge}</span><span class="ln"><b>${esc(g.name)}</b><small>${esc(g.own)} · ${esc(g.hint)}</small></span><span class="ld">${!s ? 'Not loaded' : !s.total ? '<b>No cards yet</b>' : `<b>${s.due} due</b>${s.fresh ? `+ ${s.fresh} new` : `${s.total} ${s.total === 1 ? 'card' : 'cards'}`}`}</span></button>`; }).join('');
+}
+function openSheet() {
+  const b = $('#lchip'), sh = $('#lsheet');
+  $('#lrows').innerHTML = sheetRows(); $('#lback').classList.add('show'); b.setAttribute('aria-expanded', 'true');
+  const r = b.getBoundingClientRect();
+  sh.style.left = Math.max(12, Math.min(r.left, innerWidth - sh.offsetWidth - 12)) + 'px'; sh.style.top = r.bottom + 8 + 'px'; sh.style.maxHeight = Math.max(160, innerHeight - r.bottom - 16) + 'px';
+  if (matchMedia('(max-width:600px)').matches) document.body.style.overflow = 'hidden';
+  (sh.querySelector('.lrow[aria-current]:not(:disabled)') || sh.querySelector('.lrow:not(:disabled)') || sh).focus();
+}
+function closeSheet() { if (!$('#lback').classList.contains('show')) return; $('#lback').classList.remove('show'); document.body.style.overflow = ''; $('#lchip').setAttribute('aria-expanded', 'false'); $('#lchip').focus(); }
+$('#lchip').onclick = () => $('#lback').classList.contains('show') ? closeSheet() : openSheet();
+$('#lback').addEventListener('click', e => { const r = e.target.closest('.lrow'); if (r) { closeSheet(); if (e.detail) $('#lchip').blur(); setLang(r.dataset.lang); } else if (e.target.id === 'lback') { closeSheet(); $('#lchip').blur(); } });
+$('#lback').addEventListener('keydown', e => {
+  const rows = [...document.querySelectorAll('#lrows .lrow:not(:disabled)')], i = Math.max(0, rows.indexOf(document.activeElement)), to = k => { e.preventDefault(); rows[(k + rows.length) % rows.length].focus(); };
+  if (e.key === 'Escape') closeSheet();
+  else if (e.key === 'ArrowDown' || (e.key === 'Tab' && !e.shiftKey)) to(i + 1);
+  else if (e.key === 'ArrowUp' || e.key === 'Tab') to(i - 1);
+  else if (e.key === 'Home') to(0);
+  else if (e.key === 'End') to(-1);
+});
+window.addEventListener('resize', closeSheet);
 
 /* Home */
 V.home = () => {
@@ -600,6 +824,8 @@ V.home = () => {
   const tRow = t => { const cs = S.cards.filter(c => c.t === t.id), k = cs.filter(c => S.prog[c.id] && S.prog[c.id].reps > 0).length, on = !st.off.includes(t.id);
     return `<button class="topic ${on ? 'on' : ''}" data-topic="${esc(t.id)}" aria-pressed="${on}"><span class="chk">${on ? '✓' : ''}</span><span class="tt">${esc(t.title)}<small>${k} of ${cs.length} started</small><span class="meter"><i style="width:${cs.length ? Math.round(k / cs.length * 100) : 0}%"></i></span></span></button>`; };
   const seg = (key, opts) => `<div class="seg" data-set="${key}">${opts.map(([v, l]) => `<button data-v="${v}" class="${String(st[key]) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const g = LG(), isVi = LANG === 'vi', ab = g.sides ? tname() : g.ab, dv = voiceOf(g.bcp);
+  const also = ORDER.filter(l => l !== LANG && LANGS[l].ok).map(l => [l, langStat(l)]).filter(([l, s]) => s.started && s.due + s.fresh > 0);
   main.innerHTML = `
   <section class="hero">
     <div class="paper card">
@@ -614,28 +840,24 @@ V.home = () => {
       <div class="stat"><b>${S.cards.filter(c => status(c) === 'known').length}<span class="mute small" style="font-size:16px"> / ${S.cards.length}</span></b><span class="mute small">cards known</span></div>
     </div>
   </section>
+  ${also.length ? `<div class="also"><span class="small mute">Also waiting</span>${also.map(([l, s]) => `<button class="chip" data-golang="${l}" aria-label="Switch to ${esc(LANGS[l].name)}: ${s.due + s.fresh} waiting">${esc(LANGS[l].name)}<small>${s.due + s.fresh}</small></button>`).join('')}</div>` : ''}
   <div class="modes">
     <a class="mode" href="#review"><b>Review</b><span>Flip cards on a spaced schedule. Mark what you already know.</span></a>
-    <a class="mode" href="#type"><b>Type it</b><span>See English, type the Vietnamese. Checks every tone mark.</span></a>
-    <a class="mode" href="#listen"><b>Listen</b><span>Hear it, pick the meaning or write what you heard.</span></a>
-    <a class="mode" href="#tones"><b>Tones</b><span>Pick the right spelling out of four tone patterns.</span></a>
-    <a class="mode" href="#build"><b>Build</b><span>Put a phrase back together from shuffled words.</span></a>
-    <a class="mode" href="#match"><b>Match</b><span>Pair six Vietnamese words with their meanings, fast.</span></a>
-    <a class="mode" href="#drill"><b>Drill</b><span>Run through your hardest words, starred cards, or one part of speech.</span></a>
-    <a class="mode" href="#coach"><b>Claude tutor</b><span>Translate sentences with your words and get corrections.</span></a>
-    <a class="mode" href="#add"><b>Add words</b><span>Type new words, paste a list, or photograph a glossary page.</span></a>
+    ${modeList().map(m => `<a class="mode" href="${m[0]}"><b>${m[1]}</b><span>${m[2]}</span></a>`).join('\n    ')}
     <a class="mode" href="#progress"><b>Progress</b><span>Your streak, the week ahead, and the words that give you trouble.</span></a>
   </div>
   <h2>Topics in rotation</h2>
-  <p class="mute small">Tap a topic to take it out of reviews and practice. Starter cards are drafted from the Join In topic list, not copied from your books, so edit anything that doesn't match class.</p>
-  ${books.map(x => `<h3 style="margin-top:16px">${x.b ? 'Join In ' + x.b : 'Your additions'} <button class="btn line" style="min-height:36px;padding:4px 10px;font-size:13px;margin-left:6px" data-book="${x.b}">Toggle all</button></h3><div class="topics">${x.ts.map(tRow).join('')}</div>`).join('')}
+  <p class="mute small">Tap a topic to take it out of reviews and practice. ${isVi ? "Starter cards are drafted from the Join In topic list, not copied from your books, so edit anything that doesn't match class." : g.alt ? `These cards come from your own lexicon. The ${g.alt} forms were added by Claude and are tagged unchecked until you confirm them in Edit.` : g.sides ? 'These cards come from your own notes. The side you did not write yourself is tagged unchecked until you confirm it in Edit.' : 'These cards come from your own lexicon.'}</p>
+  ${books.map(x => `<h3 style="margin-top:16px">${x.b ? 'Join In ' + x.b : isVi ? 'Your additions' : esc(g.name) + ' topics'} <button class="btn line" style="min-height:36px;padding:4px 10px;font-size:13px;margin-left:6px" data-book="${x.b}">Toggle all</button></h3><div class="topics">${x.ts.map(tRow).join('')}</div>`).join('')}
   <div class="box" style="margin-top:26px">
     <h3>Settings</h3>
     <div class="setgrid">
-      <div><label>Review direction</label>${seg('dir', [['vi', 'Viet → Eng'], ['en', 'Eng → Viet'], ['mix', 'Mixed']])}</div>
+      ${g.sides ? `<div><label>Quiz me on</label>${seg('side', [['tl', g.sides.tl], ['ceb', g.sides.ceb]])}<p class="small mute" style="margin:6px 0 0">The other one shows on the answer side of every card.</p></div>` : ''}
+      <div><label>Review direction</label>${seg('dir', [['vi', `${ab} → Eng`], ['en', `Eng → ${ab}`], ['mix', 'Mixed']])}</div>
+      ${g.rom ? `<div><label>Romanization</label>${seg('rom', [['front', 'With the Thai'], ['back', 'Answer side only']])}</div>` : ''}
       <div><label>New cards per day</label>${seg('newPerDay', [[5, '5'], [10, '10'], [15, '15'], [25, '25'], [40, '40']])}</div>
       <div><label>Daily goal (reviews)</label>${seg('goal', [[15, '15'], [30, '30'], [50, '50'], [80, '80'], [120, '120']])}</div>
-      <div><label>Voice</label><p class="small mute" style="margin:6px 0 0">${viVoice ? 'Device voice: ' + esc(viVoice.name) + '. Most voices have a northern accent.' : "No Vietnamese voice found on this device. Add one in the device's speech settings to hear the cards."}</p></div>
+      <div><label>Voice</label>${isVi ? `<p class="small mute" style="margin:6px 0 0">${viVoice ? 'Device voice: ' + esc(viVoice.name) + '. Most voices have a northern accent.' : "No Vietnamese voice found on this device. Add one in the device's speech settings to hear the cards."}</p>` : `<p class="small mute" style="margin:6px 0 0">${dv ? 'Device voice: ' + esc(dv.name) + '.' : `No ${esc(VNAME[g.bcp])} voice found on this device. Add one in the device's speech settings to hear the cards.`}${g.sides ? ' Bisaya is read with the same voice, so its sounds are only close.' : ''}</p>`}</div>
       <div><label for="rate">Speech speed: <span id="ratev">${st.rate}</span></label><input id="rate" type="range" min="0.6" max="1.3" step="0.05" value="${st.rate}" style="width:100%;min-height:44px"></div>
       <div><label>Auto-play audio</label>${seg('auto', [[true, 'On'], [false, 'Off']])}</div>
     </div>
@@ -646,8 +868,25 @@ V.home = () => {
 const APP = {prompt:null, installed: matchMedia('(display-mode: standalone)').matches || navigator.standalone === true, ios: /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)};
 window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); APP.prompt = e; if (view === 'home') V.home(); });
 window.addEventListener('appinstalled', () => { APP.prompt = null; APP.installed = true; if (view === 'home') V.home(); });
-const flushLocal = () => { clearTimeout(saveLocal.t); try { localStorage.setItem(LS, JSON.stringify({prog:S.prog, edits:S.edits, meta:S.meta})); } catch (e) {} };
+// Two copies can be open on one device (the installed app and a browser tab). A copy with nothing waiting to be saved writes nothing when it is hidden,
+// and takes over what the other copy saved, so an idle copy can never put old progress back.
+const flushLocal = () => { clearTimeout(saveLocal.t); if (!saveLocal.d) return; try { localStorage.setItem(LS, JSON.stringify({prog:S.prog, edits:S.edits, meta:S.meta, w:2})); saveLocal.d = false; } catch (e) {} };
+// "w" marks a save made by a copy that follows the rules above. A save without it comes from a copy of the app from before them: that copy rewrites its whole
+// state whenever it is hidden, even when it is behind, so its state is never taken over whole. The newer result for each card is kept, from either side, and saved again.
+function lsTake(j) {
+  const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {}, prog = {...S.prog}, edits = {...S.edits}, days = {...obj(S.meta.days)}; let n = 0;
+  for (const [id, p] of Object.entries(obj(obj(j).prog))) if (p && typeof p === 'object' && (!prog[id] || (p.last || 0) > (prog[id].last || 0))) { prog[id] = p; n++; }
+  for (const [id, x] of Object.entries(obj(obj(j).edits))) if (x && typeof x === 'object' && (!edits[id] || (x.at || 0) > (edits[id].at || 0))) { edits[id] = x; n++; }
+  for (const [d, v] of Object.entries(obj(obj(obj(j).meta).days))) { if (!v || typeof v !== 'object') continue; const o = {...obj(days[d])}; let hit = 0; for (const k of ['r', 'n', 'bonus']) if ((v[k] || 0) > (o[k] || 0)) { o[k] = v[k]; hit++; } if (hit) { days[d] = o; n++; } }
+  if (n) { S.prog = prog; S.edits = edits; S.meta = {...S.meta, days}; rebuild(); refresh(); }
+}
 window.addEventListener('pagehide', flushLocal);
+window.addEventListener('storage', e => {
+  if (e.key !== LS || !e.newValue) return;
+  if (e.newValue.endsWith('"w":2}') && !saveLocal.d) { loadLocal(); rebuild(); refresh(); return; }
+  try { lsTake(JSON.parse(e.newValue)); } catch (err) {}
+  saveLocal(); flushLocal();
+});
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushLocal(); });
 function appBox() {
   const app = APP.installed ? '<p class="small mute" style="margin-top:0">Installed on this device. It works offline.</p>'
@@ -687,7 +926,8 @@ function trayIcon() { const c = document.createElement('canvas'); c.width = c.he
 function deskSoon() { if (!DESK.inApp) return; clearTimeout(deskSoon.t); deskSoon.t = setTimeout(deskTick, 1500); }
 function deskTick() {
   if (!desk || !DESK.inApp || !S.seed.length) return;
-  const real = dueList().length, due = real + Math.min(newLeft(), active().filter(c => !S.prog[c.id]).length);
+  const per = ORDER.filter(l => LANGS[l].ok).map(l => [l, langStat(l)]).filter(([l, s]) => l === LANG || s.started);
+  const real = per.reduce((a, [l, s]) => a + s.due, 0), due = per.reduce((a, [l, s]) => a + s.due + s.fresh, 0), dueIn = per.filter(([l, s]) => s.due);
   const key = due + '|' + (deskPrefs.tray ? 1 : 0);
   if (key !== DESK.last) {
     DESK.last = key;
@@ -700,7 +940,7 @@ function deskTick() {
   }
   if (deskPrefs.notify && DESK.perms.notifications === 'granted' && real > 0 && document.visibilityState === 'hidden') {
     let last = DESK.notified; try { last = Math.max(last, +localStorage.getItem('onbai-notified') || 0); } catch (e) {}
-    if (Date.now() - last > 6 * 3600e3) { DESK.notified = Date.now(); try { localStorage.setItem('onbai-notified', String(DESK.notified)); } catch (e) {} desk.notification.show({body: `${real} Vietnamese ${real === 1 ? 'card is' : 'cards are'} ready to review.`}).catch(() => {}); }
+    if (Date.now() - last > 6 * 3600e3) { DESK.notified = Date.now(); try { localStorage.setItem('onbai-notified', String(DESK.notified)); } catch (e) {} desk.notification.show({body: `${real} ${dueIn.length === 1 ? LANGS[dueIn[0][0]].name + ' ' : ''}${real === 1 ? 'card is' : 'cards are'} ready to review.`}).catch(() => {}); }
   }
 }
 async function initDesktop() {
@@ -735,9 +975,12 @@ function mergeBackup(j) {
   const bs = (j.meta || {}).settings, takeSet = bs && typeof bs === 'object' && !Array.isArray(bs) && !Object.keys(S.prog).length;
   for (const [id, p] of Object.entries(j.prog)) if (p && typeof p === 'object' && (!prog[id] || (p.last || 0) > (prog[id].last || 0))) { prog[id] = p; pIds.push(id); }
   for (const [id, e] of Object.entries(j.edits || {})) if (e && typeof e === 'object' && (!edits[id] || (e.at || 0) > (edits[id].at || 0))) { edits[id] = e; eIds.push(id); }
-  let dayHit = 0; for (const [d, v] of Object.entries((j.meta || {}).days || {})) if (v && typeof v === 'object' && /^\d{4}-\d\d-\d\d$/.test(d) && (!days[d] || (v.r || 0) > (days[d].r || 0))) { days[d] = v; dayHit++; }
-  S.prog = prog; S.edits = edits; S.meta = {...S.meta, days, ...(takeSet ? {settings: bs} : {})}; rebuild();
-  pIds.forEach(putProg); eIds.forEach(putEdit); if (dayHit || takeSet) putMeta(); saveLocal();
+  let dayHit = 0; for (const [d, v] of Object.entries((j.meta || {}).days || {})) if (v && typeof v === 'object' && /^([a-z]+_)?\d{4}-\d\d-\d\d$/.test(d) && (!days[d] || (v.r || 0) > (days[d].r || 0))) { days[d] = v; dayHit++; }
+  const cur = gset().langs || {}, addL = {};
+  if (!takeSet && bs && typeof bs === 'object' && bs.langs && typeof bs.langs === 'object' && !Array.isArray(bs.langs)) for (const [l, v] of Object.entries(bs.langs)) if (ORDER.includes(l) && l !== 'vi' && v && typeof v === 'object' && !Array.isArray(v) && !cur[l]) addL[l] = v;
+  const langHit = Object.keys(addL).length;
+  S.prog = prog; S.edits = edits; S.meta = {...S.meta, days, ...(takeSet ? {settings: bs} : langHit ? {settings: {...(S.meta.settings || {}), langs: {...cur, ...addL}}} : {})}; rebuild();
+  pIds.forEach(putProg); eIds.forEach(putEdit); if (dayHit || takeSet || langHit) putMeta(); saveLocal();
   return pIds.length + eIds.length;
 }
 function saveBackupClaude() {
@@ -773,13 +1016,15 @@ main.addEventListener('change', async e => {
 
 main.addEventListener('click', e => {
   const t = e.target.closest('[data-topic]');
-  if (t) { const st = set(), id = t.dataset.topic, off = st.off.includes(id) ? st.off.filter(x => x !== id) : [...st.off, id]; S.meta.settings = {...st, off}; putMeta(); V.home(); return; }
+  if (t) { const st = set(), id = t.dataset.topic, off = st.off.includes(id) ? st.off.filter(x => x !== id) : [...st.off, id]; putSet({off}); V.home(); return; }
   const bk = e.target.closest('[data-book]');
-  if (bk) { const st = set(), ids = S.topics.filter(x => String(x.book) === bk.dataset.book).map(x => x.id), allOn = ids.every(i => !st.off.includes(i)); S.meta.settings = {...st, off: allOn ? [...new Set([...st.off, ...ids])] : st.off.filter(i => !ids.includes(i))}; putMeta(); V.home(); return; }
+  if (bk) { const st = set(), ids = S.topics.filter(x => String(x.book) === bk.dataset.book).map(x => x.id), allOn = ids.every(i => !st.off.includes(i)); putSet({off: allOn ? [...new Set([...st.off, ...ids])] : st.off.filter(i => !ids.includes(i))}); V.home(); return; }
   const sb = e.target.closest('[data-set] button');
-  if (sb) { const key = sb.parentElement.dataset.set; let v = sb.dataset.v; if (key === 'newPerDay' || key === 'goal') v = +v; if (key === 'auto') v = v === 'true'; S.meta.settings = {...set(), [key]: v}; putMeta(); V.home(); }
+  if (sb) { const key = sb.parentElement.dataset.set; let v = sb.dataset.v; if (key === 'newPerDay' || key === 'goal') v = +v; if (key === 'auto') v = v === 'true'; putSet({[key]: v}); if (key === 'side') { scope(); resetSessions(); } V.home(); return; }
+  const gl = e.target.closest('[data-golang]');
+  if (gl) setLang(gl.dataset.golang);
 });
-main.addEventListener('input', e => { if (e.target.id === 'rate') { $('#ratev').textContent = e.target.value; S.meta.settings = {...set(), rate:+e.target.value}; putMeta(); } });
+main.addEventListener('input', e => { if (e.target.id === 'rate') { $('#ratev').textContent = e.target.value; putSet({rate:+e.target.value}); } });
 
 /* Review */
 let R = null;
@@ -790,76 +1035,81 @@ function startReview() {
 }
 V.review = fresh => {
   if (fresh || !R) startReview();
+  if (R.q.length && !S.byId[R.q[0]]) { while (R.q.length && !S.byId[R.q[0]]) R.q.shift(); R.flip = false; R.dir = null; R.spoke = false; }
   const id = R.q[0], c = S.byId[id];
   if (!c) {
-    main.innerHTML = `<div class="col"><div class="paper card empty"><div class="big">Xong rồi!</div><p class="mid">${R.done ? `You reviewed ${R.done} ${R.done === 1 ? 'card' : 'cards'}.` : 'Nothing is due right now.'}</p><div class="bar" style="justify-content:center"><a class="btn" href="#type" style="text-decoration:none">Type practice</a><a class="btn ghost" href="#listen" style="text-decoration:none">Listen</a><button class="btn line" id="more">Study 10 more new cards</button>${R.undo ? '<button class="btn line" id="undo">Undo last</button>' : ''}</div></div></div>`;
+    main.innerHTML = `<div class="col"><div class="paper card empty"><div class="big">${esc(LG().done)}</div><p class="mid">${R.done ? `You reviewed ${R.done} ${R.done === 1 ? 'card' : 'cards'}.` : 'Nothing is due right now.'}</p><div class="bar" style="justify-content:center"><a class="btn" href="#type" style="text-decoration:none">Type practice</a><a class="btn ghost" href="#listen" style="text-decoration:none">Listen</a><button class="btn line" id="more">Study 10 more new cards</button>${R.undo ? '<button class="btn line" id="undo">Undo last</button>' : ''}</div></div></div>`;
     { const u = $('#undo'); if (u) u.onclick = undoLast; }
-    $('#more').onclick = () => { const d = {...dayStat()}; d.bonus = (d.bonus || 0) + Math.max(0, (d.n || 0) - set().newPerDay - (d.bonus || 0)) + 10; S.meta.days = {...S.meta.days, [today()]: d}; putMeta(); startReview(); V.review(false); };
+    $('#more').onclick = () => { const d = {...dayStat()}; d.bonus = (d.bonus || 0) + Math.max(0, (d.n || 0) - set().newPerDay - (d.bonus || 0)) + 10; S.meta.days = {...S.meta.days, [dkey(today())]: d}; putMeta(); startReview(); V.review(false); };
     return;
   }
   if (!R.dir) R.dir = set().dir === 'mix' ? rnd(['vi', 'en']) : set().dir;
-  const isNew = !S.prog[id], front = R.dir === 'vi' ? c.vi : c.en, back = R.dir === 'vi' ? c.en : c.vi;
+  const isNew = !S.prog[id], front = R.dir === 'vi' ? viH(c, R.flip) : esc(c.en), back = R.dir === 'vi' ? esc(c.en) : viH(c, true);
   const prev = g => fmtIvl(next(S.prog[id], g).ivl);
   main.innerHTML = `<div class="col">
     <div class="small mute">${R.q.length} left${isNew ? ' · <b>new card</b>' : ''}</div><div class="prog"><i style="width:${R.total ? Math.round(R.done / (R.done + R.q.length) * 100) : 0}%"></i></div>
     <div class="paper card" id="rcard">
       ${cardHead(c, c.k === 'phrase' ? 'Phrase' : 'Word')}
-      <div class="${R.dir === 'vi' ? 'big' : 'mid'}">${esc(front)}</div>
-      ${R.flip ? `<hr style="border:0;border-top:1.5px dashed var(--line);width:100%;margin:6px 0"><div class="${R.dir === 'vi' ? 'mid' : 'big'}">${esc(back)}</div>${noteLine(c)}` : ''}
+      <div class="${R.dir === 'vi' ? 'big' : 'mid'}">${front}</div>
+      ${R.flip ? `<hr style="border:0;border-top:1.5px dashed var(--line);width:100%;margin:6px 0"><div class="${R.dir === 'vi' ? 'mid' : 'big'}">${back}</div>${noteLine(c)}` : ''}
     </div>
-    <div class="bar">${R.dir === 'vi' || R.flip ? playBtn(c.vi) : ''}${R.flip ? `<button class="btn line" id="exp">Explain with Claude</button>` : ''}${isNew ? `<button class="btn line" id="know">I already know this</button>` : ''}${starBtn(c)}${R.undo ? '<button class="btn line" id="undo">Undo last</button>' : ''}</div>
+    <div class="bar">${R.dir === 'vi' || R.flip ? playBtn(spk(c)) : ''}${R.flip ? `<button class="btn line" id="exp">Explain with Claude</button>` : ''}${isNew ? `<button class="btn line" id="know">I already know this</button>` : ''}${starBtn(c)}${R.undo ? '<button class="btn line" id="undo">Undo last</button>' : ''}</div>
     ${R.flip ? `<div class="grades"><button class="g0" data-g="0">Again<small>${prev(0)}</small></button><button data-g="1">Hard<small>${prev(1)}</small></button><button class="g2" data-g="2">Good<small>${prev(2)}</small></button><button data-g="3">Easy<small>${prev(3)}</small></button></div>`
       : `<div class="bar"><button class="btn" id="flip" style="flex:1;min-height:58px">Show answer</button></div>`}
     <p class="small mute">Keys: space to flip, 1 to 4 to grade, P to play, S to star, U to undo.</p>
     <div id="explain"></div></div>`;
-  if (set().auto && (R.dir === 'vi' || R.flip) && !R.spoke) { R.spoke = true; say(c.vi); }
+  if (set().auto && (R.dir === 'vi' || R.flip) && !R.spoke) { R.spoke = true; say(spk(c)); }
   const f = $('#flip'); if (f) f.onclick = () => { R.flip = true; V.review(false); };
   { const u = $('#undo'); if (u) u.onclick = undoLast; }
   const k = $('#know'); if (k) k.onclick = () => { snap(id); knowIt(c); R.q.shift(); R.done++; R.flip = false; R.dir = null; R.spoke = false; V.review(false); toast('Marked as known. It comes back in 3 weeks.'); };
   const x = $('#exp'); if (x) x.onclick = () => explain(c, $('#explain'));
-  document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => rGrade(+b.dataset.g));
+  main.querySelectorAll('[data-g]').forEach(b => b.onclick = () => rGrade(+b.dataset.g));
 };
 function rGrade(g) {
+  if (!S.byId[R.q[0]]) { R.flip = false; R.dir = null; R.spoke = false; return V.review(false); }
   snap(R.q[0]); const id = R.q.shift(), c = S.byId[id]; grade(c, g); R.done++;
   if (g === 0) R.q.splice(Math.min(R.q.length, 4), 0, id);
   R.flip = false; R.dir = null; R.spoke = false; V.review(false);
 }
 document.addEventListener('keydown', e => {
-  if (view !== 'review' || !R || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || $('#modal').classList.contains('show')) return;
+  if (view !== 'review' || !R || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || busy()) return;
   if ((e.key === 'u' || e.key === 'U') && R.undo && !e.metaKey && !e.ctrlKey) { undoLast(); return; }
-  const c = S.byId[R.q[0]]; if (!c) return;
+  const c = S.byId[R.q[0]]; if (!c) { if (R.q.length) V.review(false); return; }
   if ((e.key === ' ' || e.key === 'Enter') && !R.flip) { e.preventDefault(); R.flip = true; V.review(false); }
   else if (R.flip && '1234'.includes(e.key) && e.key.length === 1) rGrade(+e.key - 1);
-  else if (e.key === 'p' || e.key === 'P') say(c.vi);
+  else if (e.key === 'p' || e.key === 'P') say(spk(c));
   else if ((e.key === 's' || e.key === 'S') && !e.metaKey && !e.ctrlKey) { toggleStar(c.id); V.review(false); }
 });
 
 /* Type */
 let T = null;
 function pickFor(f) { const due = dueList().filter(f); if (due.length && Math.random() < 0.6) return rnd(due.slice(0, 15)); return rnd(pool(f)); }
+const NONE = 'No cards for this yet. Add a few words, or start with Review.';
 V.type = fresh => {
   if (fresh || !T || T.state === 'next') T = {c: pickFor(c => plain(c) && c.en), state:'ask', streak: T ? T.streak : 0};
   const c = T.c;
+  if (!c) { T = null; return none(NONE); }
+  const isVi = LANG === 'vi';
   main.innerHTML = `<div class="col">
-    <div class="paper card">${cardHead(c, 'Type the Vietnamese')}<div class="mid" style="font-size:clamp(22px,4.5vw,32px);font-weight:700">${esc(c.en)}</div>${T.hint ? `<div class="note">Starts with: ${esc(c.vi.split(' ').map(w => w[0]).join(' '))}…</div>` : ''}</div>
-    <form id="tf" class="bar" autocomplete="off"><input class="txt" id="ti" lang="vi" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Gõ tiếng Việt…" style="flex:1 1 260px;font-size:22px" ${T.state === 'done' ? 'disabled' : ''} value="${esc(T.input || '')}">
+    <div class="paper card">${cardHead(c, LG().sides ? 'Type it' : 'Type the ' + LG().word)}<div class="mid" style="font-size:clamp(22px,4.5vw,32px);font-weight:700">${esc(c.en)}</div>${T.hint ? `<div class="note">Starts with: ${esc(spk(c).split(' ').map(w => [...w][0]).join(' '))}…</div>` : ''}</div>
+    <form id="tf" class="bar" autocomplete="off"><input class="txt" id="ti" lang="${LG().bcp}" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${isVi ? 'Gõ tiếng Việt…' : LG().rom ? 'Thai script or romanization…' : 'Type the ' + esc(tname()) + '…'}" style="flex:1 1 260px;font-size:22px" ${T.state === 'done' ? 'disabled' : ''} value="${esc(T.input || '')}">
     ${T.state === 'done' ? '' : '<button class="btn">Check</button><button type="button" class="btn line" id="hint">Hint</button><button type="button" class="btn line" id="skip">Show me</button>'}</form>
-    <p class="small mute">No Vietnamese keyboard? Telex works: aa=â aw=ă ee=ê oo=ô ow=ơ uw=ư dd=đ, then s f r x j for the tone.</p>
+    ${isVi ? '<p class="small mute">No Vietnamese keyboard? Telex works: aa=â aw=ă ee=ê oo=ô ow=ơ uw=ư dd=đ, then s f r x j for the tone.</p>' : LG().rom ? '<p class="small mute">Type it in Thai script, or in the romanization on the card. You can leave the tone marks off the romanization.</p>' : '<p class="small mute">Capitals and punctuation do not matter.</p>'}
     <div id="tres"></div><div id="explain"></div></div>`;
   const inp = $('#ti');
   if (T.state === 'done') showTypeResult(); else inp.focus();
-  $('#tf').onsubmit = ev => { ev.preventDefault(); if (T.state === 'done') return; const v = inp.value.trim(); if (!v) return; T.input = v; T.res = check(v, c.vi); T.state = 'done'; T.prev = S.prog[c.id]; grade(c, [0, 1, 2][T.res.score]); T.streak = T.res.v === 'ok' ? T.streak + 1 : 0; V.type(false); };
+  $('#tf').onsubmit = ev => { ev.preventDefault(); if (T.state === 'done') return; const v = inp.value.trim(); if (!v) return; T.input = v; T.res = checkCard(v, c); T.state = 'done'; T.prev = S.prog[c.id]; grade(c, [0, 1, 2][T.res.score]); T.streak = T.res.v === 'ok' ? T.streak + 1 : 0; V.type(false); };
   const h = $('#hint'); if (h) h.onclick = () => { T.hint = true; T.input = inp.value; V.type(false); };
   const s = $('#skip'); if (s) s.onclick = () => { T.input = ''; T.res = {v:'skip', U:[], score:0}; T.state = 'done'; grade(c, 0); T.streak = 0; V.type(false); };
 };
 function showTypeResult() {
   const c = T.c, r = T.res, el = $('#tres');
-  const head = {ok:['ok', 'Correct'], tones:['warn', 'Right words, check the tone marks'], wrong:['bad', 'Not quite'], skip:['mute', 'Here it is']}[r.v];
+  const head = {ok:['ok', 'Correct'], tones:['warn', almost()], wrong:['bad', 'Not quite'], skip:['mute', 'Here it is']}[r.v];
   el.innerHTML = `<div class="box"><div class="verdict ${head[0]}">${head[1]}${r.v === 'ok' && T.streak > 1 ? ` · ${T.streak} in a row` : ''}</div>
     ${r.U.length ? `<p class="mid">You: ${showSyl(r.U)}</p>` : ''}
-    <div class="bar">${playBtn(c.vi)}<span class="big" style="font-size:clamp(26px,5vw,36px)">${esc(c.vi)}</span></div>${noteLine(c)}
+    <div class="bar">${playBtn(spk(c))}<span class="big" style="font-size:clamp(26px,5vw,36px)">${viH(c, true)}</span></div>${noteLine(c)}
     <div class="bar"><button class="btn" id="tn">Next</button>${r.v !== 'ok' && r.v !== 'skip' ? '<button class="btn line" id="tright">I was right</button>' : ''}<button class="btn line" id="exp">Explain with Claude</button></div></div>`;
-  if (set().auto) say(c.vi);
+  if (set().auto) say(spk(c));
   $('#tn').onclick = () => { T.state = 'next'; T.input = ''; T.hint = false; V.type(false); };
   $('#tn').focus();
   const ir = $('#tright'); if (ir) ir.onclick = () => { S.prog = {...S.prog, [c.id]: next(T.prev, 2)}; putProg(c.id); toast('Counted as correct.'); T.state = 'next'; T.input = ''; T.hint = false; V.type(false); };
@@ -871,7 +1121,8 @@ let L = {mode:'pick'};
 V.listen = fresh => {
   if (fresh || !L.c || L.state === 'next') {
     const f = L.mode === 'write' ? plain : (() => true);
-    const c = pickFor(f), same = pool(x => x.t === c.t && x.id !== c.id && x.en !== c.en);
+    const c = pickFor(f); if (!c) { L = {mode:L.mode}; return none(NONE); }
+    const same = pool(x => x.t === c.t && x.id !== c.id && x.en !== c.en);
     const others = shuffle(same.length >= 3 ? same : pool(x => x.id !== c.id && x.en !== c.en)).slice(0, 3);
     L = {mode:L.mode, c, opts: shuffle([c, ...others]), state:'ask', input:''};
   }
@@ -879,16 +1130,16 @@ V.listen = fresh => {
   main.innerHTML = `<div class="col">
     <div class="bar" style="margin-top:0"><div class="seg" id="lmode"><button data-m="pick" class="${L.mode === 'pick' ? 'on' : ''}">Pick the meaning</button><button data-m="write" class="${L.mode === 'write' ? 'on' : ''}">Write what you hear</button></div></div>
     <div class="paper card" style="align-items:center;text-align:center">${cardHead(c, 'Listen')}
-      <button class="icon" style="width:96px;height:96px" data-say="${esc(c.vi)}" aria-label="Play again"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
-      ${L.state === 'done' ? `<div class="big">${esc(c.vi)}</div><div class="mid">${esc(c.en)}</div>${noteLine(c)}` : '<div class="mute">Tap to hear it again</div>'}
+      <button class="icon" style="width:96px;height:96px" data-say="${esc(spk(c))}" aria-label="Play again"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+      ${L.state === 'done' ? `<div class="big">${viH(c, true)}</div><div class="mid">${esc(c.en)}</div>${noteLine(c)}` : '<div class="mute">Tap to hear it again</div>'}
     </div>
     ${L.mode === 'pick' ? `<div class="opts">${L.opts.map(o => `<button data-o="${esc(o.id)}" class="${L.state === 'done' ? (o.id === c.id ? 'right' : o.id === L.chose ? 'wrong' : '') : ''}" ${L.state === 'done' ? 'disabled' : ''}>${esc(o.en)}</button>`).join('')}</div>`
-      : `<form id="lf" class="bar" autocomplete="off"><input class="txt" id="li" lang="vi" autocapitalize="off" spellcheck="false" placeholder="Write it in Vietnamese…" style="flex:1 1 260px;font-size:22px" ${L.state === 'done' ? 'disabled' : ''} value="${esc(L.input)}">${L.state === 'done' ? '' : '<button class="btn">Check</button>'}</form>${L.res ? `<p class="mid">You: ${showSyl(L.res.U)} <span class="verdict ${L.res.v === 'ok' ? 'ok' : L.res.v === 'tones' ? 'warn' : 'bad'}">${L.res.v === 'ok' ? 'Correct' : L.res.v === 'tones' ? 'Check the tones' : 'Not quite'}</span></p>` : ''}`}
+      : `<form id="lf" class="bar" autocomplete="off"><input class="txt" id="li" lang="${LG().bcp}" autocapitalize="off" spellcheck="false" placeholder="Write it in ${esc(tname())}…" style="flex:1 1 260px;font-size:22px" ${L.state === 'done' ? 'disabled' : ''} value="${esc(L.input)}">${L.state === 'done' ? '' : '<button class="btn">Check</button>'}</form>${L.res ? `<p class="mid">You: ${showSyl(L.res.U)} <span class="verdict ${L.res.v === 'ok' ? 'ok' : L.res.v === 'tones' ? 'warn' : 'bad'}">${L.res.v === 'ok' ? 'Correct' : L.res.v === 'tones' ? (LANG === 'vi' ? 'Check the tones' : 'Almost') : 'Not quite'}</span></p>` : ''}`}
     ${L.state === 'done' ? '<div class="bar"><button class="btn" id="ln">Next</button></div>' : ''}</div>`;
-  if (L.state === 'ask' && !L.spoke) { L.spoke = true; say(c.vi); }
+  if (L.state === 'ask' && !L.spoke) { L.spoke = true; say(spk(c)); }
   $('#lmode').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { L = {mode:b.dataset.m}; V.listen(true); } };
   document.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { L.chose = b.dataset.o; L.state = 'done'; if (L.chose === c.id) practiced(c); else { miss(c); const o = S.byId[L.chose]; if (o) miss(o); } V.listen(false); });
-  const lf = $('#lf'); if (lf) { if (L.state === 'ask') $('#li').focus(); lf.onsubmit = ev => { ev.preventDefault(); if (L.state === 'done') return; L.input = $('#li').value.trim(); if (!L.input) return; L.res = check(L.input, c.vi); L.state = 'done'; if (L.res.v === 'wrong') miss(c); else practiced(c); V.listen(false); }; }
+  const lf = $('#lf'); if (lf) { if (L.state === 'ask') $('#li').focus(); lf.onsubmit = ev => { ev.preventDefault(); if (L.state === 'done') return; L.input = $('#li').value.trim(); if (!L.input) return; L.res = checkCard(L.input, c); L.state = 'done'; if (L.res.v === 'wrong') miss(c); else practiced(c); V.listen(false); }; }
   const n = $('#ln'); if (n) { n.focus(); n.onclick = () => { L.state = 'next'; L.res = null; L.spoke = false; V.listen(false); }; }
 };
 
@@ -909,6 +1160,7 @@ function toneOptions(vi) {
 V.tones = fresh => {
   if (fresh || !TN || TN.state === 'next') {
     const c = pickFor(x => plain(x) && x.vi.split(/\s+/).length <= 6 && /[̣̀́̃̉]/.test(x.vi.normalize('NFD')));
+    if (!c) { TN = null; return none(NONE); }
     TN = {c, answer: c.vi.replace(/[.,!?;:…]/g, '').split(/\s+/).filter(Boolean).join(' '), state:'ask'}; TN.opts = toneOptions(c.vi);
   }
   const c = TN.c;
@@ -926,14 +1178,15 @@ V.tones = fresh => {
 let B = null;
 V.build = fresh => {
   if (fresh || !B || B.state === 'next') {
-    const c = pickFor(x => x.k === 'phrase' && plain(x) && x.vi.split(/\s+/).length >= 3 && x.vi.split(/\s+/).length <= 10);
+    const c = pickFor(x => x.k === 'phrase' && plain(x) && (LANG === 'vi' || !x.vi.includes('/')) && x.vi.split(/\s+/).length >= 3 && x.vi.split(/\s+/).length <= 10);
+    if (!c) { B = null; return none('No phrases to build yet. Add a few phrases of three words or more.'); }
     const words = c.vi.replace(/[.,!?;:…]/g, '').split(/\s+/).filter(Boolean);
     let order = shuffle(words.map((w, i) => i)); if (order.every((v, i) => v === i)) order.reverse();
     B = {c, words, order, picked:[], state:'ask'};
   }
   const c = B.c, done = B.state === 'done';
   main.innerHTML = `<div class="col">
-    <div class="paper card">${cardHead(c, 'Build the phrase')}<div class="mid" style="font-size:clamp(22px,4.5vw,30px);font-weight:700">${esc(c.en)}</div>${done ? `<div class="mid">${esc(c.vi)}</div>${noteLine(c)}` : ''}</div>
+    <div class="paper card">${cardHead(c, 'Build the phrase')}<div class="mid" style="font-size:clamp(22px,4.5vw,30px);font-weight:700">${esc(c.en)}</div>${done ? `<div class="mid">${viH(c, true)}</div>${noteLine(c)}` : ''}</div>
     <div class="tiles answer" id="ans">${B.picked.map((i, k) => `<button data-k="${k}" ${done ? 'disabled' : ''}>${esc(B.words[i])}</button>`).join('') || '<span class="mute" style="align-self:center">Tap the words in order</span>'}</div>
     <div class="tiles" id="bank">${B.order.map(i => `<button data-w="${i}" class="${B.picked.includes(i) ? 'used' : ''}" ${done ? 'disabled' : ''}>${esc(B.words[i])}</button>`).join('')}</div>
     ${done ? `<p class="verdict ${B.ok ? 'ok' : 'bad'}">${B.ok ? 'Correct' : 'Not quite. The answer is above.'}</p><div class="bar">${playBtn(c.vi)}<button class="btn" id="bn">Next</button></div>` : `<div class="bar"><button class="btn line" id="bclear">Clear</button>${playBtn(c.vi, 'Hear it')}</div>`}</div>`;
@@ -949,16 +1202,18 @@ V.match = fresh => {
   if (fresh || !M || M.left === 0 && M.next) {
     const src = shuffle(pool(x => x.vi.length <= 28 && x.en.length <= 40)), cs = [], ens = new Set(), vis = new Set();
     for (const c of src) { if (ens.has(c.en) || vis.has(c.vi)) continue; ens.add(c.en); vis.add(c.vi); cs.push(c); if (cs.length === 6) break; }
+    if (cs.length < 2) { M = null; return none('Match needs at least two short cards. Add a few words first.'); }
     M = {cs, vi: shuffle(cs), en: shuffle(cs), done: new Set(), sel:null, misses:0, start:Date.now(), left:cs.length};
   }
   main.innerHTML = `<div class="col">
-    <h2>Match the pairs</h2><p class="mute small">Tap a Vietnamese word, then its meaning. ${M.left ? `${M.left} left · <span id="mmiss">${M.misses} ${M.misses === 1 ? 'miss' : 'misses'}</span>` : ''}</p>
-    ${M.left ? `<div class="pairs" id="pairs">${M.vi.map((c, i) => `<button class="vi ${M.done.has(c.id) ? 'done' : ''} ${M.sel === c.id ? 'sel' : ''}" data-v="${esc(c.id)}">${esc(c.vi)}</button><button class="${M.done.has(M.en[i].id) ? 'done' : ''}" data-e="${esc(M.en[i].id)}">${esc(M.en[i].en)}</button>`).join('')}</div>`
+    <h2>Match the pairs</h2><p class="mute small">Tap ${esc(aWord())} word, then its meaning. ${M.left ? `${M.left} left · <span id="mmiss">${M.misses} ${M.misses === 1 ? 'miss' : 'misses'}</span>` : ''}</p>
+    ${M.left ? `<div class="pairs" id="pairs">${M.vi.map((c, i) => `<button class="vi ${M.done.has(c.id) ? 'done' : ''} ${M.sel === c.id ? 'sel' : ''}" data-v="${esc(c.id)}">${viH(c)}</button><button class="${M.done.has(M.en[i].id) ? 'done' : ''}" data-e="${esc(M.en[i].id)}">${esc(M.en[i].en)}</button>`).join('')}</div>`
       : `<div class="paper card empty"><div class="big">${Math.round((Date.now() - M.start) / 1000)} seconds</div><p class="mid">${M.misses} ${M.misses === 1 ? 'miss' : 'misses'}</p><div class="bar" style="justify-content:center"><button class="btn" id="mn">New round</button></div></div>`}</div>`;
   const p = $('#pairs');
   if (p) p.onclick = e => {
     const v = e.target.closest('[data-v]'), en = e.target.closest('[data-e]');
-    if (v) { M.sel = v.dataset.v; say(S.byId[M.sel].vi); V.match(false); return; }
+    if ((v && !S.byId[v.dataset.v]) || (en && M.sel && !S.byId[M.sel])) return V.match(true);
+    if (v) { M.sel = v.dataset.v; say(spk(S.byId[M.sel])); V.match(false); return; }
     if (en && M.sel) {
       if (en.dataset.e === M.sel) { M.done.add(M.sel); M.left--; practiced(S.byId[M.sel]); M.sel = null; V.match(false); }
       else { M.misses++; miss(S.byId[M.sel]); { const mm = $('#mmiss'); if (mm) mm.textContent = M.misses + (M.misses === 1 ? ' miss' : ' misses'); } en.classList.add('miss'); setTimeout(() => en.classList.remove('miss'), 350); }
@@ -972,36 +1227,40 @@ let C = {};
 V.coach = () => {
   if (!sample) { main.innerHTML = `<div class="col"><h2>Claude tutor</h2><div class="box"><p>Claude tutor isn't part of the web app. Sentence practice, explanations, and photo import work in the Claude version of Học Gì.</p></div></div>`; return; }
   main.innerHTML = `<div class="col">
-    <h2>Sentence practice</h2><p class="mute">Claude writes an English sentence using words you've been studying. You translate it, Claude checks it for natural Saigon Vietnamese.</p>
-    <div class="paper card" id="cs">${C.s ? `<div class="tag">Translate into Vietnamese · uses ${esc(C.s.words.join(', '))}</div><div class="mid" style="font-size:clamp(22px,4.5vw,30px);font-weight:700">${esc(C.s.en)}</div>` : '<div class="mid">Ready when you are.</div>'}</div>
+    <h2>Sentence practice</h2><p class="mute">Claude writes an English sentence using words you've been studying. You translate it, Claude checks it for natural ${LANG === 'vi' ? 'Saigon Vietnamese' : esc(tname())}.</p>
+    <div class="paper card" id="cs">${C.s ? `<div class="tag">Translate into ${esc(tname())} · uses ${esc(C.s.words.join(', '))}</div><div class="mid" style="font-size:clamp(22px,4.5vw,30px);font-weight:700">${esc(C.s.en)}</div>` : '<div class="mid">Ready when you are.</div>'}</div>
     <div class="bar"><button class="btn ${C.s ? 'ghost' : ''}" id="cnew">${C.s ? 'Different sentence' : 'Give me a sentence'}</button></div>
-    ${C.s ? `<form id="cf"><textarea id="ca" lang="vi" spellcheck="false" placeholder="Your Vietnamese…" style="font-size:20px;min-height:90px;margin-top:12px"></textarea><div class="bar"><button class="btn">Check with Claude</button></div></form>` : ''}
+    ${C.s ? `<form id="cf"><textarea id="ca" lang="${LG().bcp}" spellcheck="false" placeholder="Your ${esc(tname())}…" style="font-size:20px;min-height:90px;margin-top:12px"></textarea><div class="bar"><button class="btn">Check with Claude</button></div></form>` : ''}
     <div id="cres"></div>
-    <h2 style="margin-top:34px">Ask anything</h2><p class="mute">Grammar, a word from class, how to say something in Saigon.</p>
-    <form id="qf"><textarea id="qa" placeholder="e.g. What's the difference between rồi and chưa?"></textarea><div class="bar"><button class="btn">Ask Claude</button></div></form>
+    <h2 style="margin-top:34px">Ask anything</h2><p class="mute">${LANG === 'vi' ? 'Grammar, a word from class, how to say something in Saigon.' : `Grammar, a word you heard, how to say something in ${esc(LG().sides ? 'Tagalog or Bisaya' : LG().word)}.`}</p>
+    <form id="qf"><textarea id="qa" placeholder="${esc({vi:"e.g. What's the difference between rồi and chưa?", id:"e.g. What's the difference between sudah and belum?", th:'e.g. When do I say khráp and when do I leave it off?', fil:"e.g. What's the difference between salamat in Tagalog and in Bisaya?"}[LANG])}"></textarea><div class="bar"><button class="btn">Ask Claude</button></div></form>
     <div id="qres"></div></div>`;
   $('#cnew').onclick = async () => {
     const el = $('#cres'); el.innerHTML = '<p class="mute">Writing a sentence…</p>';
     const studied = active().filter(c => S.prog[c.id]), src = studied.length >= 6 ? studied : active();
     const picks = shuffle(src).slice(0, 4);
     try {
-      const r = await askJSON(`Pick 2 or 3 of these Vietnamese words/phrases and write ONE short English sentence (max 14 words) that a Join In 1-2 learner could translate using them: ${picks.map(c => `"${c.vi}" (${c.en})`).join('; ')}.\nReturn JSON {"en": string, "vi": string (natural southern Vietnamese translation), "words": [the Vietnamese words you used]}`);
-      C.s = r; C.words = picks; V.coach();
+      const x = XP[LANG], n = tname(), lg = LANG;
+      const r = await askJSON(`Pick 2 or 3 of these ${n} words/phrases and write ONE short English sentence (max 14 words) that ${x.learner} could translate using them: ${picks.map(c => `"${spk(c)}" (${c.en})`).join('; ')}.\nReturn JSON {"en": string, "vi": string (${x.trans || 'natural ' + n + ' translation'}), "words": [the ${n} words you used]}`);
+      if (lg !== LANG || n !== tname()) return;
+      C.s = r; C.words = picks; if (view === 'coach') V.coach();
     } catch (e) { claudeErr(e, el); }
   };
   const cf = $('#cf'); if (cf) cf.onsubmit = async ev => {
     ev.preventDefault(); const a = $('#ca').value.trim(); if (!a) return; const el = $('#cres'); el.innerHTML = '<p class="mute">Checking…</p>';
     try {
-      const r = await askJSON(`English: "${C.s.en}"\nReference translation: "${C.s.vi}"\nLearner wrote: "${a}"\nJudge the learner's Vietnamese. Accept other natural phrasings. Return JSON {"verdict": "correct"|"close"|"wrong", "corrected": string (best version of the learner's sentence), "feedback": string (max 3 short sentences; point out tone-mark and word-order mistakes), "north": string (northern difference if relevant, else "")}`);
+      const x = XP[LANG], lg = LANG;
+      const r = await askJSON(`English: "${C.s.en}"\nReference translation: "${C.s.vi}"\nLearner wrote: "${a}"\nJudge the learner's ${tname()}. Accept other natural phrasings. Return JSON {"verdict": "correct"|"close"|"wrong", "corrected": string (best version of the learner's sentence), "feedback": string (max 3 short sentences; ${x.fb}), "${x.vk}": string (${x.vc})}`);
+      if (lg !== LANG) return;
       const cls = r.verdict === 'correct' ? 'ok' : r.verdict === 'close' ? 'warn' : 'bad';
-      el.innerHTML = `<div class="box"><div class="verdict ${cls}">${r.verdict === 'correct' ? 'Correct' : r.verdict === 'close' ? 'Close' : 'Not quite'}</div><div class="bar">${playBtn(r.corrected)}<span class="mid">${esc(r.corrected)}</span></div><p>${esc(r.feedback)}</p>${r.north ? `<p class="note">North: ${esc(r.north)}</p>` : ''}</div>`;
-      for (const w of C.words || []) if (r.verdict === 'wrong' && (C.s.words || []).some(x => clean(x) === clean(w.vi))) miss(w);
+      el.innerHTML = `<div class="box"><div class="verdict ${cls}">${r.verdict === 'correct' ? 'Correct' : r.verdict === 'close' ? 'Close' : 'Not quite'}</div><div class="bar">${playBtn(sayable(r.corrected))}<span class="mid">${esc(r.corrected)}</span></div><p>${esc(r.feedback)}</p>${r[x.vk] ? `<p class="note">${esc(LANG === 'fil' ? formName({sw: set().side !== 'ceb'}) : x.vl)}: ${esc(r[x.vk])}</p>` : ''}</div>`;
+      for (const w of C.words || []) if (r.verdict === 'wrong' && (C.s.words || []).some(y => clean(sayable(y)) === clean(spk(w)))) miss(w);
     } catch (e) { claudeErr(e, el); }
   };
   $('#qf').onsubmit = async ev => {
     ev.preventDefault(); const qq = $('#qa').value.trim(); if (!qq) return; const el = $('#qres');
     el.innerHTML = '<div class="box claude mute">Thinking…</div>'; const box = el.firstChild;
-    try { const r = await sample(TUTOR + '\n\nAnswer this question in under 180 words. Plain text, short paragraphs.\n\nQuestion: ' + qq, {onText: ({text}) => { box.classList.remove('mute'); box.textContent = text; }}); box.textContent = r.text; }
+    try { const r = await sample(tutor() + '\n\nAnswer this question in under 180 words. Plain text, short paragraphs.\n\nQuestion: ' + qq, {onText: ({text}) => { box.classList.remove('mute'); box.textContent = text; }}); box.textContent = r.text; }
     catch (e) { claudeErr(e, el); }
   };
 };
@@ -1009,27 +1268,30 @@ V.coach = () => {
 /* Stars and undo */
 function toggleStar(id) { const e = S.edits[id] || {}, star = !e.star; S.edits = {...S.edits, [id]: {...e, star, at:Date.now()}}; putEdit(id); rebuild(); return star; }
 const starBtn = c => `<button class="starb ${c.star ? 'on' : ''}" data-star="${esc(c.id)}" aria-pressed="${c.star ? 'true' : 'false'}" aria-label="${c.star ? 'Remove star' : 'Star this card'}" title="${c.star ? 'Starred' : 'Star this card'}">${c.star ? '★' : '☆'}</button>`;
-function snap(id) { R.undo = {id, had: Object.prototype.hasOwnProperty.call(S.prog, id), prog: S.prog[id], day: S.meta.days[today()], q: R.q.slice(), done: R.done}; }
+function snap(id) { R.undo = {id, had: Object.prototype.hasOwnProperty.call(S.prog, id), prog: S.prog[id], day: S.meta.days[dkey(today())], q: R.q.slice(), done: R.done}; }
 function undoLast() {
   const u = R && R.undo; if (!u) return;
   const pr = {...S.prog};
   if (u.had) { pr[u.id] = u.prog; S.prog = pr; putProg(u.id); } else { delete pr[u.id]; S.prog = pr; delProg(u.id); }
-  const days = {...S.meta.days}; if (u.day) days[today()] = u.day; else delete days[today()]; S.meta.days = days; putMeta();
+  const days = {...S.meta.days}, dk = dkey(today()); if (u.day) days[dk] = u.day; else delete days[dk]; S.meta.days = days; putMeta();
   R.q = u.q; R.done = u.done; R.undo = null; R.flip = true; R.dir = null; R.spoke = true; V.review(false); toast('Undone. Grade it again.'); deskSoon();
 }
 const go = h => { if (location.hash === h || (h === '#' && !location.hash)) route(); else location.hash = h; };
 
 /* Practice hub */
-const MODES = [
-  ['#type', 'Type it', 'See English, type the Vietnamese. Checks every tone mark.'],
-  ['#listen', 'Listen', 'Hear it, pick the meaning or write what you heard.'],
-  ['#tones', 'Tones', 'Pick the right spelling out of four tone patterns.'],
-  ['#build', 'Build', 'Put a phrase back together from shuffled words.'],
-  ['#match', 'Match', 'Pair six Vietnamese words with their meanings, fast.'],
-  ['#drill', 'Drill', 'Run through your hardest words, starred cards, or one part of speech.'],
-  ['#coach', 'Claude tutor', 'Translate sentences with your words and get corrections.'],
-  ['#add', 'Add words', 'Type new words, paste a list, or photograph a glossary page.']];
-V.practice = () => { main.innerHTML = `<div class="col"><h2>Practice</h2><p class="mute">Eight ways to work on your cards outside the daily review.</p><div class="modes" style="margin-top:14px">${MODES.map(m => `<a class="mode" href="${m[0]}"><b>${m[1]}</b><span>${m[2]}</span></a>`).join('')}</div></div>`; };
+function modeList() {
+  const n = tname(), g = LG();
+  return [
+    ['#type', 'Type it', LANG === 'vi' ? 'See English, type the Vietnamese. Checks every tone mark.' : g.rom ? 'See English, type the Thai. Script or romanization both count.' : `See English, type the ${n}. Checks your spelling.`],
+    ['#listen', 'Listen', 'Hear it, pick the meaning or write what you heard.'],
+    ['#tones', 'Tones', 'Pick the right spelling out of four tone patterns.'],
+    ['#build', 'Build', 'Put a phrase back together from shuffled words.'],
+    ['#match', 'Match', `Pair six ${n} words with their meanings, fast.`],
+    ['#drill', 'Drill', g.alt ? `Run through your hardest words, starred cards, or the ones ${g.alt} says differently.` : 'Run through your hardest words, starred cards, or one part of speech.'],
+    ['#coach', 'Claude tutor', 'Translate sentences with your words and get corrections.'],
+    ['#add', 'Add words', 'Type new words, paste a list, or photograph a glossary page.']].filter(m => okView(m[0].slice(1)));
+}
+V.practice = () => { main.innerHTML = `<div class="col"><h2>Practice</h2><p class="mute">${['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][modeList().length]} ways to work on your cards outside the daily review.</p><div class="modes" style="margin-top:14px">${modeList().map(m => `<a class="mode" href="${m[0]}"><b>${m[1]}</b><span>${m[2]}</span></a>`).join('')}</div></div>`; };
 
 /* Drill */
 let D = null, DN = 20;
@@ -1040,12 +1302,13 @@ function drillPool(kind, arg) {
   if (kind === 'learning') return S.cards.filter(c => status(c) === 'learning');
   if (kind === 'pos') return S.cards.filter(c => hasPos(c, arg));
   if (kind === 'topic') return S.cards.filter(c => c.t === arg);
+  if (kind === 'alt') return S.cards.filter(c => c.alt && !c.same);
   return [];
 }
 function startDrill(kind, arg, ids) {
   const cs = ids ? ids.map(i => S.byId[i]).filter(Boolean) : shuffle(drillPool(kind, arg)).slice(0, DN);
   if (!cs.length) { toast('No cards in that set yet.'); return false; }
-  const title = ids ? arg : kind === 'pos' ? 'Part of speech: ' + arg : kind === 'topic' ? topicName(arg) : {hard:'Hardest words', star:'Starred cards', learning:'Still learning'}[kind];
+  const title = ids ? arg : kind === 'pos' ? 'Part of speech: ' + arg : kind === 'topic' ? topicName(arg) : {hard:'Hardest words', star:'Starred cards', learning:'Still learning', alt:(LG().alt || 'Other') + ' differences'}[kind];
   D = {title, q: cs.map(c => c.id), i:0, got:[], missed:[], flip:false, cd:null, spoke:false, keep:true};
   return true;
 }
@@ -1058,12 +1321,13 @@ V.drill = fresh => {
   if (fresh) { if (D && D.keep) D.keep = false; else D = null; }
   if (!D) {
     const sets = [['hard', 'Hardest words', n => n ? `${n} ${n === 1 ? 'card' : 'cards'} you have missed, worst first` : 'Cards you miss will collect here'], ['star', 'Starred cards', n => n ? `${n} ${n === 1 ? 'card' : 'cards'} you starred` : 'Star a card in Review or Words to add it'], ['learning', 'Still learning', n => n ? `${n} ${n === 1 ? 'card' : 'cards'} started but not known yet` : 'Cards you have started will show here']];
+    if (LG().alt) sets.push(['alt', LG().alt + ' differences', n => n ? `${n} ${n === 1 ? 'card' : 'cards'} where ${LG().alt} says it another way` : `Cards where ${LG().alt} differs will collect here`]);
     const pos = POS.map(p => [p, S.cards.filter(c => hasPos(c, p)).length]).filter(x => x[1]);
     const tops = S.topics.filter(t => S.cards.some(c => c.t === t.id));
     main.innerHTML = `<div class="col"><h2>Drill</h2><p class="mute">Run through a set you choose. Getting a card right leaves your review schedule alone. Missing one brings it back in Review today.</p>
       <div class="bar" style="margin-top:8px"><span class="small mute">Cards per drill</span><div class="seg" id="dn">${[10, 20, 40].map(n => `<button data-n="${n}" class="${DN === n ? 'on' : ''}">${n}</button>`).join('')}</div></div>
       <div class="modes" style="margin:14px 0 22px">${sets.map(([k, t, sub]) => { const n = drillPool(k).length; return `<button class="mode" data-dk="${k}" ${n ? '' : 'disabled'}><b>${t}</b><span>${sub(n)}</span></button>`; }).join('')}</div>
-      <h3>By part of speech</h3><div class="chips">${pos.map(([p, n]) => `<button class="chip" data-dpos="${esc(p)}">${esc(p)}<small>${n}</small></button>`).join('')}</div>
+      ${pos.length ? '<h3>By part of speech</h3>' : ''}<div class="chips">${pos.map(([p, n]) => `<button class="chip" data-dpos="${esc(p)}">${esc(p)}<small>${n}</small></button>`).join('')}</div>
       <h3 style="margin-top:22px">By topic</h3><div class="bar" style="margin-top:0"><select id="dt" aria-label="Topic">${tops.map(t => `<option value="${esc(t.id)}">${esc(t.title)}</option>`).join('')}</select><button class="btn" id="dgo">Start</button></div></div>`;
     $('#dn').onclick = e => { const b = e.target.closest('[data-n]'); if (b) { DN = +b.dataset.n; V.drill(false); } };
     main.querySelectorAll('[data-dk]').forEach(b => b.onclick = () => { if (startDrill(b.dataset.dk)) { D.keep = false; V.drill(false); } });
@@ -1077,27 +1341,27 @@ V.drill = fresh => {
     const miss = D.missed.map(i => S.byId[i]).filter(Boolean);
     main.innerHTML = `<div class="col"><div class="paper card empty"><div class="tag">${esc(D.title)}</div><div class="big">${D.got.length} of ${n}</div><p class="mid">${miss.length ? `${miss.length} to work on. ${miss.length === 1 ? 'It is' : 'They are'} back in Review today.` : 'Every one right.'}</p>
       <div class="bar" style="justify-content:center">${miss.length ? `<button class="btn" id="dagain">Drill the ${miss.length === 1 ? 'miss' : miss.length + ' misses'} again</button>` : ''}<button class="btn ${miss.length ? 'ghost' : ''}" id="dnew">New drill</button><a class="btn line" href="#review" style="text-decoration:none">Go to Review</a></div></div>
-      ${miss.length ? `<h3 style="margin-top:22px">Missed</h3><div class="list">${miss.map(m => `<div class="wrow">${playBtn(m.vi)}<span class="v">${esc(m.vi)}${posTag(m)}</span><span class="e">${esc(m.en)}</span><span>${starBtn(m)}</span></div>`).join('')}</div>` : ''}</div>`;
+      ${miss.length ? `<h3 style="margin-top:22px">Missed</h3><div class="list">${miss.map(m => `<div class="wrow">${playBtn(spk(m))}<span class="v">${viH(m, true)}${posTag(m)}</span><span class="e">${esc(m.en)}</span><span>${starBtn(m)}</span></div>`).join('')}</div>` : ''}</div>`;
     const a = $('#dagain'); if (a) a.onclick = () => { startDrill(null, D.title, D.missed.slice()); D.keep = false; V.drill(false); };
     $('#dnew').onclick = () => { D = null; V.drill(false); };
     return;
   }
   if (!D.cd) D.cd = set().dir === 'mix' ? rnd(['vi', 'en']) : set().dir;
-  const front = D.cd === 'vi' ? c.vi : c.en, back = D.cd === 'vi' ? c.en : c.vi;
+  const front = D.cd === 'vi' ? viH(c, D.flip) : esc(c.en), back = D.cd === 'vi' ? esc(c.en) : viH(c, true);
   main.innerHTML = `<div class="col">
     <div class="small mute">${esc(D.title)} · ${D.i + 1} of ${D.q.length}</div><div class="prog"><i style="width:${Math.round(D.i / D.q.length * 100)}%"></i></div>
-    <div class="paper card">${cardHead(c, 'Drill')}<div class="${D.cd === 'vi' ? 'big' : 'mid'}">${esc(front)}</div>
-      ${D.flip ? `<hr style="border:0;border-top:1.5px dashed var(--line);width:100%;margin:6px 0"><div class="${D.cd === 'vi' ? 'mid' : 'big'}">${esc(back)}</div>${noteLine(c)}` : ''}</div>
-    <div class="bar">${D.cd === 'vi' || D.flip ? playBtn(c.vi) : ''}${starBtn(c)}<button class="btn line" id="dquit" style="margin-left:auto">End drill</button></div>
+    <div class="paper card">${cardHead(c, 'Drill')}<div class="${D.cd === 'vi' ? 'big' : 'mid'}">${front}</div>
+      ${D.flip ? `<hr style="border:0;border-top:1.5px dashed var(--line);width:100%;margin:6px 0"><div class="${D.cd === 'vi' ? 'mid' : 'big'}">${back}</div>${noteLine(c)}` : ''}</div>
+    <div class="bar">${D.cd === 'vi' || D.flip ? playBtn(spk(c)) : ''}${starBtn(c)}<button class="btn line" id="dquit" style="margin-left:auto">End drill</button></div>
     ${D.flip ? `<div class="grades" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="g0" data-d="0">Missed<small>back in Review today</small></button><button class="g2" data-d="1">Got it<small>schedule unchanged</small></button></div>` : `<div class="bar"><button class="btn" id="dflip" style="flex:1;min-height:58px">Show answer</button></div>`}
     <p class="small mute">Keys: space to flip, 1 for missed, 2 for got it.</p></div>`;
-  if (set().auto && (D.cd === 'vi' || D.flip) && !D.spoke) { D.spoke = true; say(c.vi); }
+  if (set().auto && (D.cd === 'vi' || D.flip) && !D.spoke) { D.spoke = true; say(spk(c)); }
   const f = $('#dflip'); if (f) f.onclick = () => { D.flip = true; V.drill(false); };
   $('#dquit').onclick = () => { D.q = D.q.slice(0, D.i); V.drill(false); };
   main.querySelectorAll('[data-d]').forEach(b => b.onclick = () => drillMark(b.dataset.d === '1'));
 };
 document.addEventListener('keydown', e => {
-  if (view !== 'drill' || !D || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || $('#modal').classList.contains('show')) return;
+  if (view !== 'drill' || !D || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || busy()) return;
   if (!S.byId[D.q[D.i]]) return;
   if ((e.key === ' ' || e.key === 'Enter') && !D.flip) { e.preventDefault(); D.flip = true; V.drill(false); }
   else if (D.flip && (e.key === '1' || e.key === '2')) drillMark(e.key === '2');
@@ -1119,9 +1383,9 @@ function barChart(items, max, label, marks) {
 V.progress = () => {
   const t0 = new Date(); t0.setHours(0, 0, 0, 0);
   const fmt = d => d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
-  const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(t0); d.setDate(d.getDate() - i); const s = S.meta.days[ymd(d)] || {}; days.push({d, r: s.r || 0, n: s.n || 0}); }
+  const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(t0); d.setDate(d.getDate() - i); const s = S.meta.days[dkey(ymd(d))] || {}; days.push({d, r: s.r || 0, n: s.n || 0}); }
   const goal = set().goal, peak = Math.max(...days.map(x => x.r)), maxR = Math.max(goal, peak, 1);
-  const studied = Object.entries(S.meta.days).filter(([k, v]) => v && v.r).sort((a, b) => a[0] < b[0] ? -1 : 1);
+  const studied = dayEntries().filter(([k, v]) => v && v.r).sort((a, b) => a[0] < b[0] ? -1 : 1);
   const total = studied.reduce((a, [k, v]) => a + v.r, 0);
   let best = 0, run = 0, prev = null; for (const [k] of studied) { const dt = new Date(k + 'T00:00:00'); run = prev && Math.round((dt - prev) / DAY) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = dt; }
   const cnt = {known:0, learning:0, new:0}; S.cards.forEach(c => cnt[status(c)]++); const N = S.cards.length || 1;
@@ -1155,9 +1419,9 @@ V.progress = () => {
       <div class="box"><h3>By part of speech</h3>
         <div class="legend" style="margin:0 0 6px"><span><i class="sw" style="background:var(--vio)"></i>Known</span><span><i class="sw" style="background:var(--vio-3)"></i>Started</span><span class="mute">known / started / total</span></div>
         ${pos.map(x => `<div class="prow" tabindex="0" data-tip="${esc(x.p)}: ${x.known} known, ${x.started - x.known} more started, ${x.n - x.started} not started"><span>${esc(x.p)}</span><span class="ptrack">${x.known ? `<i style="width:${x.known / x.n * 100}%;background:var(--vio)"></i>` : ''}${x.started - x.known ? `<i style="width:${(x.started - x.known) / x.n * 100}%;background:var(--vio-3)"></i>` : ''}</span><span class="num">${x.known} / ${x.started} / ${x.n}</span></div>`).join('')}
-        <p class="small mute" style="margin-bottom:0">Each bar is that group's own share. Phrases are not counted.</p></div>
+        ${pos.length ? `<p class="small mute" style="margin-bottom:0">Each bar is that group's own share. Phrases are not counted.</p>` : '<p class="mute" style="margin-bottom:0">No single words are tagged with a part of speech yet.</p>'}</div>
       <div class="box"><h3>Hardest words</h3>
-        ${hard.length ? `<div class="list" style="margin-top:0">${hard.map(c => `<div class="wrow">${playBtn(c.vi)}<span class="v">${esc(c.vi)}${posTag(c)}</span><span class="e">${esc(c.en)}</span><span><span class="dot">missed ${S.prog[c.id].lapses}×</span></span></div>`).join('')}</div><div class="bar"><button class="btn" id="pdrill">Drill these</button></div>` : '<p class="mute">Nothing here yet. Cards you miss in Review or practice collect here so you can drill them.</p>'}</div>
+        ${hard.length ? `<div class="list" style="margin-top:0">${hard.map(c => `<div class="wrow">${playBtn(spk(c))}<span class="v">${viH(c, true)}${posTag(c)}</span><span class="e">${esc(c.en)}</span><span><span class="dot">missed ${S.prog[c.id].lapses}×</span></span></div>`).join('')}</div><div class="bar"><button class="btn" id="pdrill">Drill these</button></div>` : '<p class="mute">Nothing here yet. Cards you miss in Review or practice collect here so you can drill them.</p>'}</div>
     </div></div>`;
   const pd = $('#pdrill'); if (pd) pd.onclick = () => { if (startDrill('hard')) go('#drill'); };
 };
@@ -1177,12 +1441,12 @@ let W = {q:'', t:'', st:'', p:'', n:80};
 V.words = fresh => {
   const hidden = Object.entries(S.edits).filter(([id, e]) => e.del).map(([id]) => id);
   let list;
-  if (W.st === 'hidden') list = S.seed.filter(c => hidden.includes(c.id)).concat(hidden.filter(id => S.edits[id].custom).map(id => ({id, ...S.edits[id]})));
-  else { const qq = strip(W.q.toLowerCase()); list = S.cards.filter(c => (!W.t || c.t === W.t) && (!W.p || hasPos(c, W.p)) && (!W.st || (W.st === 'starred' ? c.star : status(c) === W.st)) && (!qq || strip(c.vi.toLowerCase()).includes(qq) || c.en.toLowerCase().includes(W.q.toLowerCase()))); }
+  if (W.st === 'hidden') list = S.seed.filter(c => hidden.includes(c.id)).concat(hidden.filter(id => S.edits[id].custom).map(id => ({id, ...S.edits[id]}))).filter(c => langOf(c) === LANG);
+  else { const qq = strip(W.q.toLowerCase()); list = S.cards.filter(c => (!W.t || c.t === W.t) && (!W.p || hasPos(c, W.p)) && (!W.st || (W.st === 'starred' ? c.star : status(c) === W.st)) && (!qq || [c.vi, c.alt, c.r].some(x => x && strip(x.toLowerCase()).includes(qq)) || c.en.toLowerCase().includes(W.q.toLowerCase()))); }
   const topicOpts = S.topics.filter(t => S.cards.some(c => c.t === t.id)).map(t => `<option value="${esc(t.id)}" ${W.t === t.id ? 'selected' : ''}>${esc(t.title)}</option>`).join('');
   if (fresh || !$('#wq')) main.innerHTML = `<div class="col">
-    <h2>Word bank</h2><p class="mute small">${S.cards.length} cards. Tap Edit to fix a word so it matches your book.</p>
-    <div class="filters"><input class="txt" id="wq" type="search" placeholder="Search Vietnamese or English (tones optional)" value="${esc(W.q)}">
+    <h2>Word bank</h2><p class="mute small">${S.cards.length} cards. ${LANG === 'vi' ? 'Tap Edit to fix a word so it matches your book.' : 'Tap Edit to fix a word, or to confirm one that is tagged unchecked.'}</p>
+    <div class="filters"><input class="txt" id="wq" type="search" placeholder="${LANG === 'vi' ? 'Search Vietnamese or English (tones optional)' : 'Search ' + esc(LG().sides ? 'Tagalog, Bisaya' : LG().alt ? 'Indonesian, Malay' : LG().word) + ' or English'}" value="${esc(W.q)}">
     <select id="wt"><option value="">All topics</option>${topicOpts}</select>
     <select id="ws"><option value="">Any status</option><option value="new">New</option><option value="learning">Learning</option><option value="known">Known</option><option value="starred">Starred</option><option value="hidden">Hidden</option></select>
     <select id="wp" aria-label="Part of speech"><option value="">Any part of speech</option>${POS.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('')}</select>
@@ -1193,7 +1457,8 @@ V.words = fresh => {
   const wf = $('#wfill'); if (wf) wf.onclick = () => fillPos(noPos);
   $('#wl').innerHTML = `<p class="small mute" style="margin:10px 0 0">${list.length} shown</p><div class="list">${list.slice(0, W.n).map(c => {
     const s = W.st === 'hidden' ? 'hidden' : status(c);
-    return `<div class="wrow">${playBtn(c.vi)}<span class="v">${esc(c.vi)}${posTag(c)}</span><span class="e">${esc(c.en)}</span><span style="display:flex;gap:4px;align-items:center">${s === 'hidden' ? '' : starBtn(c)}<span class="dot ${s}">${s}</span><button class="edit" data-edit="${esc(c.id)}">${s === 'hidden' ? 'Restore' : 'Edit'}</button></span>${c.n ? `<span class="n">${esc(c.n)}</span>` : ''}</div>`; }).join('')}</div>
+    const vs = varShort(c);
+    return `<div class="wrow">${playBtn(spk(c))}<span class="v">${viH(c, true)}${posTag(c)}</span><span class="e">${esc(c.en)}</span><span style="display:flex;gap:4px;align-items:center">${s === 'hidden' ? '' : starBtn(c)}<span class="dot ${s}">${s}</span><button class="edit" data-edit="${esc(c.id)}">${s === 'hidden' ? 'Restore' : 'Edit'}</button></span>${vs || c.n ? `<span class="n">${vs}${vs && c.n ? ' · ' : ''}${esc(c.n || '')}</span>` : ''}</div>`; }).join('')}</div>
     ${list.length > W.n ? '<div class="bar"><button class="btn line" id="wmore">Show more</button></div>' : ''}`;
   $('#wq').oninput = e => { W.q = e.target.value; W.n = 80; V.words(false); };
   $('#wt').onchange = e => { W.t = e.target.value; W.n = 80; V.words(false); };
@@ -1208,34 +1473,51 @@ async function fillPos(list) {
   try {
     for (let i = 0; i < list.length; i += 60) {
       const part = list.slice(i, i + 60);
-      const r = await askJSON(`Give the part of speech of each Vietnamese vocabulary word as it is used with this English meaning. Use exactly one of: ${POS.join(', ')}. For two common uses, join them with " / " (e.g. "verb / noun"). Time words like hôm nay are nouns. Return JSON {"tags": [string]} in the same order.\n\n${part.map((c, k) => `${k + 1}. ${c.vi} = ${c.en}`).join('\n')}`);
+      const r = await askJSON(`Give the part of speech of each ${LG().sides ? 'Tagalog or Bisaya' : LG().word} vocabulary word as it is used with this English meaning. Use exactly one of: ${POS.join(', ')}. For two common uses, join them with " / " (e.g. "verb / noun"). ${LANG === 'vi' ? 'Time words like hôm nay are nouns' : 'Time words are nouns'}. Return JSON {"tags": [string]} in the same order.\n\n${part.map((c, k) => `${k + 1}. ${c.vi} = ${c.en}`).join('\n')}`);
       const tags = r.tags || [], ed = {...S.edits};
       part.forEach((c, k) => { const p = String(tags[k] || '').trim().toLowerCase(); if (p) { ed[c.id] = {...(ed[c.id] || {}), p, at:Date.now()}; } });
       S.edits = ed; part.forEach(c => { if (S.edits[c.id] && S.edits[c.id].p) putEdit(c.id); });
     }
-    rebuild(); toast('Parts of speech added.'); V.words(true);
+    rebuild(); toast('Parts of speech added.'); if (view === 'words') V.words(true);
   } catch (e) { claudeErr(e, el); }
 }
 function topicSelect(id, sel) { return `<select id="${id}" style="width:100%">${S.topics.map(t => `<option value="${esc(t.id)}" ${t.id === sel ? 'selected' : ''}>${esc(t.title)}</option>`).join('')}</select>`; }
 function editCard(id) {
-  const c = id ? S.byId[id] : {vi:'', en:'', n:'', t:'mine', p:''};
+  const g = LG(), isVi = LANG === 'vi', raw = id ? S.rawById[id] || S.byId[id] : null;
+  const c = raw || {vi:'', en:'', n:'', t:mineId(), p:''};
+  const f1 = g.sides ? (c.mono === 'ceb' ? '' : c.vi) : c.vi, f2 = g.sides ? (c.mono === 'ceb' ? c.vi : c.alt || '') : c.alt || '';
+  const fld = (fid, label, val, lang) => `<div class="field"><label for="${fid}">${label}</label><input class="txt" id="${fid}"${lang ? ` lang="${lang}"` : ''} spellcheck="false" autocapitalize="off" value="${esc(val)}"></div>`;
+  const who = c.u ? (g.sides ? g.sides[c.u === 'vi' ? 'tl' : 'ceb'] : g.alt || g.word) : '';
   $('#mbox').innerHTML = `<h3 id="mtitle">${id ? 'Edit card' : 'Add a word'}</h3>
-    <div class="field"><label for="fvi">Vietnamese</label><input class="txt" id="fvi" lang="vi" spellcheck="false" value="${esc(c.vi)}"></div>
+    ${isVi ? `<div class="field"><label for="fvi">Vietnamese</label><input class="txt" id="fvi" lang="vi" spellcheck="false" value="${esc(c.vi)}"></div>`
+      : g.sides ? fld('fvi', g.sides.tl, f1, 'fil') + fld('falt', g.sides.ceb, f2, 'ceb') + `<div class="field"><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="fsame" ${c.same ? 'checked' : ''} style="width:22px;height:22px"> The same word in both</label></div>`
+      : fld('fvi', g.word, f1, g.bcp) + (g.rom ? fld('fr', 'Romanization', c.r || '') : '') + (g.alt ? fld('falt', `${g.alt}, only if Malaysia says it another way`, f2, g.altBcp) + fld('fan', 'What is different in Malay (optional)', c.an || '') : '')}
     <div class="field"><label for="fen">English</label><input class="txt" id="fen" value="${esc(c.en)}"></div>
     <div class="field"><label for="fp">Part of speech</label><select id="fp" style="width:100%"><option value="">(none)</option>${[...new Set([...POS, ...(c.p && !POS.includes(c.p) ? [c.p] : [])])].map(x => `<option ${x === c.p ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
-    <div class="field"><label for="fn">Note (e.g. "N: cốc" for the northern word)</label><input class="txt" id="fn" value="${esc(c.n || '')}"></div>
+    <div class="field"><label for="fn">${isVi ? 'Note (e.g. "N: cốc" for the northern word)' : 'Note (optional)'}</label><input class="txt" id="fn" value="${esc(c.n || '')}"></div>
     <div class="field"><label for="ft">Topic</label>${topicSelect('ft', c.t)}</div>
+    ${who ? `<div class="field"><label style="display:flex;gap:10px;align-items:center;min-height:44px"><input type="checkbox" id="fu" checked style="width:22px;height:22px"> Unchecked: Claude added the ${esc(who)}. Untick once you have confirmed it.</label></div>` : ''}
     <div class="bar"><button class="btn" id="fsave">Save</button><button class="btn line" id="fcancel">Cancel</button>${id ? '<button class="btn red" id="fdel" style="margin-left:auto">Hide card</button>' : ''}</div>
     ${id && S.prog[id] ? '<p class="small mute">Hidden cards keep their progress and can be restored from Words → Hidden.</p>' : ''}`;
   $('#modal').classList.add('show'); $('#fvi').focus();
   const close = () => $('#modal').classList.remove('show');
   $('#fcancel').onclick = close;
   $('#fsave').onclick = () => {
-    const vi = $('#fvi').value.normalize('NFC').trim(), en = $('#fen').value.trim(), n = $('#fn').value.trim(), t = $('#ft').value, p = $('#fp').value;
-    if (!vi || !en) { toast('Fill in both Vietnamese and English.'); return; }
+    const val = q => { const el = $(q); return el ? el.value.normalize('NFC').trim() : ''; };
+    let vi = val('#fvi'), alt = val('#falt'); const en = $('#fen').value.trim(), n = $('#fn').value.trim(), t = $('#ft').value, p = $('#fp').value, x = {};
+    if (g.sides) {
+      if ($('#fsame').checked && vi && alt && cleanX(vi) !== cleanX(alt)) { toast('Tagalog and Bisaya are different here. Clear one, or untick "The same word in both".'); return; }
+      if ($('#fsame').checked || (vi && alt && cleanX(vi) === cleanX(alt))) { vi = vi || alt; alt = ''; x.same = true; x.mono = ''; }
+      else if (!vi && alt) { vi = alt; alt = ''; x.same = false; x.mono = 'ceb'; }
+      else { x.same = false; x.mono = ''; }
+      x.alt = alt;
+    } else if (g.alt) { x.alt = alt; x.an = val('#fan'); }
+    else if (g.rom) x.r = val('#fr');
+    if (!vi || !en) { toast(isVi ? 'Fill in both Vietnamese and English.' : `Fill in the ${g.sides ? 'Tagalog or Bisaya' : g.word} and the English.`); return; }
+    if (c.u) x.u = $('#fu').checked && (c.u === 'alt' ? !!(x.alt || x.an || x.same) : !!val('#fvi')) ? c.u : '';
     const nid = id || 'u-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     const custom = !id || (S.edits[id] && S.edits[id].custom);
-    S.edits = {...S.edits, [nid]: custom ? {custom:true, vi, en, n, t, p, star: !!(S.edits[nid] && S.edits[nid].star), at:Date.now()} : {vi, en, n, t, p, star: !!(S.edits[nid] && S.edits[nid].star), at:Date.now()}};
+    S.edits = {...S.edits, [nid]: custom ? {custom:true, vi, en, n, t, p, ...x, star: !!(S.edits[nid] && S.edits[nid].star), at:Date.now()} : {vi, en, n, t, p, ...x, star: !!(S.edits[nid] && S.edits[nid].star), at:Date.now()}};
     putEdit(nid); rebuild(); close(); toast(id ? 'Saved.' : 'Added.'); route();
   };
   const d = $('#fdel'); if (d) d.onclick = () => { S.edits = {...S.edits, [id]: {...(S.edits[id] || {}), del:true, at:Date.now()}}; putEdit(id); rebuild(); close(); toast('Hidden. Restore it from Words → Hidden.'); route(); };
@@ -1247,31 +1529,59 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#modal').
 let A = {items:null};
 const normKey = s => clean(s);
 function addMany(items, t) {
-  const have = new Set(S.cards.map(c => normKey(c.vi))); let n = 0; const ed = {...S.edits}, ids = [];
-  for (const it of items) { if (!it.vi || !it.en || have.has(normKey(it.vi))) continue; have.add(normKey(it.vi)); const id = 'u-' + Date.now().toString(36) + (n++) + Math.random().toString(36).slice(2, 5); ed[id] = {custom:true, vi:it.vi.normalize('NFC').trim(), en:it.en.trim(), n:(it.n || '').trim(), p:(it.p || '').trim(), t, at:Date.now()}; ids.push(id); }
+  const have = haveSet(); let n = 0; const ed = {...S.edits}, ids = [];
+  for (const it of items) { if (!it.vi || !it.en || have.has(normKey(it.vi))) continue; have.add(normKey(it.vi)); const id = 'u-' + Date.now().toString(36) + (n++) + Math.random().toString(36).slice(2, 5); ed[id] = {custom:true, vi:it.vi.normalize('NFC').trim(), en:it.en.trim(), n:(it.n || '').trim(), p:(it.p || '').trim(), t, ...extraOf(it), at:Date.now()}; ids.push(id); }
   S.edits = ed; ids.forEach(putEdit); rebuild(); return ids.length;
 }
+const haveSet = () => new Set(S.cards.flatMap(c => (LG().sides ? [c.vi, c.alt] : [c.vi]).filter(Boolean).map(normKey)));
+/* The fields a new card gets beyond the Vietnamese ones: Malay form, romanization, or the Bisaya side. */
+function extraOf(it) {
+  if (LANG === 'vi') return {};
+  const g = LG(), tx = v => String(v || '').normalize('NFC').trim(), alt = tx(it.alt), o = {};
+  if (g.rom) { if (tx(it.r)) o.r = tx(it.r); return o; }
+  if (g.sides) { if (it.same || (alt && cleanX(alt) === cleanX(it.vi))) o.same = true; else if (alt) o.alt = alt; else if (it.mono === 'ceb') o.mono = 'ceb'; }
+  else if (alt && cleanX(alt) !== cleanX(it.vi)) { o.alt = alt; if (tx(it.an)) o.an = tx(it.an); }
+  if (it.u && (o.alt || o.same || it.u === 'vi')) o.u = it.u;
+  return o;
+}
+/* A pasted line has two or three parts. What the parts mean depends on the language. */
+function shapeLine(it) {
+  if (!it || LANG === 'vi') return it;
+  const g = LG(), a = it.vi, b = it.en, c = it.n;
+  if (g.rom) return c ? {vi:a, r:b, en:c} : {vi:a, en:b};
+  if (g.sides) return c ? {vi:a, alt:b, en:c} : {vi:a, en:b, ...(set().side === 'ceb' ? {mono:'ceb'} : {})};
+  return {vi:a, en:b, alt:c};
+}
+const ENTRY = () => { const pos = `"p": string (part of speech for single words: one of ${POS.join(', ')}; "" for phrases)`;
+  return LANG === 'id' ? `{"vi": string (the Indonesian), "en": string, "alt": string (the Malaysian Malay word or spelling, only when it differs; else ""), "an": string (what differs, max 12 words, or ""), "n": string (a short usage note, or ""), ${pos}}`
+    : LANG === 'th' ? `{"vi": string (Thai script), "r": string (simple romanization in plain letters, the way a learner would type it), "en": string, "n": string (a short usage note, or ""), ${pos}}`
+    : `{"vi": string (the Tagalog), "alt": string (the Bisaya, which is Cebuano), "same": boolean (true when both use the same word), "src": "tl"|"ceb"|"both" (which of the two the learner actually wrote), "en": string, "n": string (a short usage note, or ""), ${pos}}`; };
+/* Whatever Claude filled in beyond what the learner wrote is tagged unchecked. */
+const fromClaude = es => (es || []).map(e => LANG === 'id' ? {...e, u: e.alt ? 'alt' : ''} : LANG === 'fil' ? (!e.vi && e.alt ? {...e, vi:e.alt, alt:'', same:false, mono:'ceb', u:''} : {...e, u: e.src === 'both' ? '' : e.src === 'ceb' ? 'vi' : 'alt'}) : e);
 function parseLines(txt) {
   return txt.split(/\n/).map(l => l.trim()).filter(Boolean).map(l => { const m = l.split(/\s*(?:\t|\||=|\s[-–—:]\s)\s*/); return m.length >= 2 ? {vi:m[0], en:m[1], n:m[2] || ''} : null; });
 }
 V.add = () => {
+  const g = LG(), isVi = LANG === 'vi';
+  const eg = {vi:['cà phê sữa đá - iced milk coffee', 'xe ôm - motorbike taxi&#10;gửi xe - to park your bike', ''], id:['terima kasih - thank you', 'selamat pagi - good morning&#10;mobil - car - kereta', ' Add a third part for the Malay word when it differs.'], th:['ขอบคุณ - khop khun - thank you', 'สวัสดี - sawatdee - hello&#10;อร่อย - delicious', ' With three parts, the middle one is the romanization.'], fil:['Magandang umaga - Maayong buntag - good morning', 'Salamat - Salamat - thank you&#10;Buko - Butong - young coconut', ` Three parts are Tagalog, Bisaya, English. With two parts, the word is taken as ${esc(tname())}.`]}[LANG];
   main.innerHTML = `<div class="col">
     <h2>Add words</h2><p class="mute">Duplicates of words already in the deck are skipped.</p>
-    <div class="box"><h3>Photo of a glossary page</h3><p class="small mute">Photograph a page from the glossary at the back of Join In 1 or 2. Claude reads it and lists the entries for you to check before anything is added.</p>
+    <div class="box"><h3>${isVi ? 'Photo of a glossary page' : 'Photo of a word list'}</h3><p class="small mute">${isVi ? 'Photograph a page from the glossary at the back of Join In 1 or 2.' : 'Photograph a vocabulary list or a page of your own notes.'} Claude reads it and lists the entries for you to check before anything is added.</p>
       <div class="field"><label for="pf">Photos (up to 5 at a time)</label><input id="pf" type="file" accept="image/*" multiple style="min-height:44px;width:100%"></div>
-      <div class="field"><label for="pt">Add to topic</label>${topicSelect('pt', 'g1')}</div>
+      <div class="field"><label for="pt">Add to topic</label>${topicSelect('pt', isVi ? 'g1' : mineId())}</div>
       <div class="bar"><button class="btn" id="pgo">Read with Claude</button></div><div id="pres"></div></div>
-    <div class="box"><h3>Paste a list</h3><p class="small mute">One per line: <span class="hand" style="font-size:18px">cà phê sữa đá - iced milk coffee</span>. Dash, equals sign, tab, or | all work.</p>
-      <textarea id="lt" lang="vi" placeholder="xe ôm - motorbike taxi&#10;gửi xe - to park your bike"></textarea>
-      <div class="field" style="margin-top:10px"><label for="ltp">Add to topic</label>${topicSelect('ltp', 'mine')}</div>
+    <div class="box"><h3>Paste a list</h3><p class="small mute">One per line: <span class="hand" style="font-size:18px">${eg[0]}</span>. Dash, equals sign, tab, or | all work.${eg[2]}</p>
+      <textarea id="lt" lang="${g.bcp}" placeholder="${eg[1]}"></textarea>
+      <div class="field" style="margin-top:10px"><label for="ltp">Add to topic</label>${topicSelect('ltp', mineId())}</div>
       <div class="bar"><button class="btn" id="lgo">Add list</button><button class="btn line" id="ltidy">Tidy messy notes with Claude</button></div><div id="lres"></div></div>
     <div class="box"><h3>One word</h3><div class="bar" style="margin-top:0"><button class="btn" id="one">Add a word</button></div></div></div>`;
   $('#one').onclick = () => editCard(null);
-  $('#lgo').onclick = () => { const items = parseLines($('#lt').value), ok = items.filter(Boolean), bad = items.length - ok.length; const n = addMany(ok, $('#ltp').value); $('#lres').innerHTML = `<p>${n} added.${bad ? ` ${bad} ${bad === 1 ? 'line' : 'lines'} had no separator; try "Tidy messy notes".` : ''}${ok.length - n > 0 ? ` ${ok.length - n} already in the deck.` : ''}</p>`; if (n) $('#lt').value = ''; };
+  $('#lgo').onclick = () => { const items = parseLines($('#lt').value).map(shapeLine), ok = items.filter(Boolean), bad = items.length - ok.length; const n = addMany(ok, $('#ltp').value); $('#lres').innerHTML = `<p>${n} added.${bad ? ` ${bad} ${bad === 1 ? 'line' : 'lines'} had no separator; try "Tidy messy notes".` : ''}${ok.length - n > 0 ? ` ${ok.length - n} already in the deck.` : ''}</p>`; if (n) $('#lt').value = ''; };
   $('#ltidy').onclick = async () => {
     const el = $('#lres'), txt = $('#lt').value.trim(); if (!txt) return; if (!sample) { el.innerHTML = '<p class="mute">This needs the Claude version of Học Gì. Here, use Paste a list.</p>'; return; }
     el.innerHTML = '<p class="mute">Claude is sorting your notes…</p>';
-    try { const r = await askJSON(`Turn these study notes into flashcard entries. Fix obvious missing tone marks only when certain. Return JSON {"entries": [{"vi": string, "en": string, "n": string (northern variant as "N: word", or ""), "p": string (part of speech for single words: one of ${POS.join(', ')}; "" for phrases)}]}\n\nNotes:\n${txt}`); A.items = r.entries || []; A.topic = $('#ltp').value; showPreview(el); }
+    const lg = LANG, tp = $('#ltp').value;
+    try { const r = await askJSON(isVi ? `Turn these study notes into flashcard entries. Fix obvious missing tone marks only when certain. Return JSON {"entries": [{"vi": string, "en": string, "n": string (northern variant as "N: word", or ""), "p": string (part of speech for single words: one of ${POS.join(', ')}; "" for phrases)}]}\n\nNotes:\n${txt}` : `Turn these study notes into flashcard entries for a learner of ${g.full}. Keep the learner's own words as written and fix only obvious typos. Return JSON {"entries": [${ENTRY()}]}\n\nNotes:\n${txt}`); if (lg !== LANG || !el.isConnected) return; A.items = isVi ? r.entries || [] : fromClaude(r.entries); A.topic = tp; showPreview(el); }
     catch (e) { claudeErr(e, el); }
   };
   $('#pgo').onclick = async () => {
@@ -1281,26 +1591,53 @@ V.add = () => {
     let lim = {}; try { lim = await sample.limits(); } catch (e) {}
     if (!lim.images) { el.innerHTML = '<p class="mute">Photo reading is not available here. Use Paste a list instead.</p>'; return; }
     el.innerHTML = `<p class="mute">Reading ${files.length} ${files.length === 1 ? 'photo' : 'photos'}…</p>`;
+    const lg = LANG, tp = $('#pt').value;
     try {
-      const r = await askJSON(`These are photos of the vocabulary glossary from a Vietnamese textbook (Join In, VLS Saigon). Extract every entry exactly as printed, keeping every tone mark. Skip headers and page numbers. If a printed entry has a northern/southern variant, put it in "n" as "N: word". Return JSON {"entries": [{"vi": string, "en": string, "n": string, "p": string (part of speech for single words: one of ${POS.join(', ')}; "" for phrases)}]}`, {images: files, modelTier:'complex'});
-      A.items = r.entries || []; A.topic = $('#pt').value; showPreview(el);
+      const r = await askJSON(isVi ? `These are photos of the vocabulary glossary from a Vietnamese textbook (Join In, VLS Saigon). Extract every entry exactly as printed, keeping every tone mark. Skip headers and page numbers. If a printed entry has a northern/southern variant, put it in "n" as "N: word". Return JSON {"entries": [{"vi": string, "en": string, "n": string, "p": string (part of speech for single words: one of ${POS.join(', ')}; "" for phrases)}]}` : `These are photos of a vocabulary list or study notes for a learner of ${g.full}. Extract every entry exactly as written. Skip headers and page numbers. Return JSON {"entries": [${ENTRY()}]}`, {images: files, modelTier:'complex'});
+      if (lg !== LANG || !el.isConnected) return;
+      A.items = isVi ? r.entries || [] : fromClaude(r.entries); A.topic = tp; showPreview(el);
     } catch (e) { claudeErr(e, el); }
   };
 };
 function showPreview(el) {
-  const have = new Set(S.cards.map(c => normKey(c.vi)));
-  el.innerHTML = `<p><b>${A.items.length}</b> entries found. Uncheck anything wrong, then add.</p><div class="prev">${A.items.map((it, i) => { const d = have.has(normKey(it.vi || '')); return `<label class="${d ? 'dupe' : ''}"><input type="checkbox" data-pi="${i}" ${d ? '' : 'checked'}><span><b>${esc(it.vi)}</b> · ${esc(it.en)}${it.n ? ` <span class="note" style="font-size:16px">${esc(it.n)}</span>` : ''}${d ? ' <span class="small mute">(already in deck)</span>' : ''}</span></label>`; }).join('')}</div>
+  const have = haveSet();
+  el.innerHTML = `<p><b>${A.items.length}</b> entries found. Uncheck anything wrong, then add.</p><div class="prev">${A.items.map((it, i) => { const d = have.has(normKey(it.vi || '')); return `<label class="${d ? 'dupe' : ''}"><input type="checkbox" data-pi="${i}" ${d ? '' : 'checked'}><span><b>${esc(it.vi)}</b>${it.r ? ` <span class="mute">${esc(it.r)}</span>` : ''}${LANG !== 'vi' && it.same ? ' <span class="mute">(same in both)</span>' : LANG !== 'vi' && it.alt ? ` / <b>${esc(it.alt)}</b>` : ''} · ${esc(it.en)}${it.n ? ` <span class="note" style="font-size:16px">${esc(it.n)}</span>` : ''}${d ? ' <span class="small mute">(already in deck)</span>' : ''}</span></label>`; }).join('')}</div>
     <div class="bar"><button class="btn" id="padd">Add checked to ${esc(topicName(A.topic))}</button></div>`;
   $('#padd').onclick = () => { const pick = [...el.querySelectorAll('[data-pi]:checked')].map(x => A.items[+x.dataset.pi]); const n = addMany(pick, A.topic); el.innerHTML = `<p class="ok"><b>${n} added.</b> They'll show up as new cards in Review.</p>`; };
 }
 
+/* A new version of the page reloads it. Carry a pasted list (Add) and a typed question (Claude tutor) across that. */
+function hotKeep() {
+  const hot = window.claude.hot, ids = {lt:'#add', qa:'#coach'};
+  if (!hot || typeof hot.snapshot !== 'function') return;
+  try {
+    hot.snapshot(() => { const f = {}; for (const id in ids) { const e = document.getElementById(id); if (e && e.value) f[id] = e.value.slice(0, 20000); } return {f}; });
+    if (typeof hot.ready === 'function') hot.ready(d => {
+      const f = d && d.f; if (!f || typeof f !== 'object') return;
+      const id = Object.keys(ids).find(k => typeof f[k] === 'string' && f[k]); if (!id) return;
+      const fill = () => { for (const k in ids) { const e = document.getElementById(k); if (e && !e.value && typeof f[k] === 'string') e.value = f[k]; } };
+      if (location.hash !== ids[id] && okView(ids[id].slice(1))) { location.hash = ids[id]; setTimeout(fill, 80); } else fill();
+    });
+  } catch (e) {}
+}
+
 /* ---------- start ---------- */
 (async () => {
-  loadLocal();
+  loadLocal(); applyLang();
   try {
-    const r = await fetch('deck.json'); const d = await r.json();
-    S.seed = d.cards.map(c => ({...c, vi:c.vi.normalize('NFC')})); S.topics = [...d.topics, ...EXTRA];
+    const more = ORDER.filter(l => LANGS[l].file).map(l => Promise.race([fetch(LANGS[l].file).then(r => r.ok ? r.json() : null).then(x => [l, x], () => [l, null]), new Promise(done => setTimeout(() => done([l, null]), 8000))]));
+    const r = await fetch('deck.json'); const d = await r.json(); const extra = await Promise.all(more);
+    S.seed = d.cards.map(c => ({...c, vi:c.vi.normalize('NFC')})); S.topicsAll = [...d.topics, ...EXTRA];
+    for (const [l, x] of extra) {
+      if (!x || !Array.isArray(x.cards) || !Array.isArray(x.topics)) continue;
+      const ts = x.topics.filter(t => t && String(t.id).startsWith(l + '-')).map(t => ({...t, book:0, lang:l})), ok = new Set(ts.map(t => t.id));
+      S.topicsAll.push(...ts, {id: l + '-mine', book:0, title:'My words', lang:l});
+      S.seed.push(...x.cards.filter(c => c && c.id && c.vi && c.en && ok.has(c.t)).map(c => ({...c, vi:String(c.vi).normalize('NFC')})));
+      LANGS[l].ok = true;
+    }
   } catch (e) { main.innerHTML = '<div class="col"><p class="bad">Could not load the deck. Reload the page.</p></div>'; return; }
+  if (!LG().ok) { const lost = LG().name; LANG = 'vi'; setTimeout(() => toast(`${lost} did not load. Reload the page to try again.`), 400); }
+  applyLang();
   rebuild(); route();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
@@ -1312,6 +1649,7 @@ function showPreview(el) {
     claude.use('downloads').then(d => { dl = d; if (d && view === 'home') V.home(); }).catch(() => {});
     claude.use('sample').then(s => { sample = s; }).catch(() => {});
     claude.use('tts').then(t => { tts = t; }).catch(() => {});
+    hotKeep();
   } else syPill();
 })();
 }

@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "lang": "fil",
+ "topics": [
+  {
+   "id": "fil-notes",
+   "book": 0,
+   "title": "From my notes"
+  }
+ ],
+ "cards": [
+  {
+   "id": "fil-notes-188c92bb",
+   "t": "fil-notes",
+   "vi": "Magandang umaga",
+   "en": "Good morning",
+   "k": "phrase",
+   "alt": "Ma'ayong buntag",
+   "altok": [
+    "Ma'ayong buntag",
+    "Maayong buntag"
+   ],
+   "u": "vi"
+  },
+  {
+   "id": "fil-notes-6982dc12",
+   "t": "fil-notes",
+   "vi": "Buko",
+   "en": "Young coconut",
+   "k": "word",
+   "n": "Your note says \"coconuts\". Butong (Tagalog buko) is the young green coconut you drink from. A mature coconut is lubi in Bisaya and niyog in Tagalog",
+   "p": "noun",
+   "alt": "Butong",
+   "u": "vi"
+  }
+ ]
+}

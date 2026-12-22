@@ -1,0 +1,163 @@
+{
+ "version": 1,
+ "lang": "th",
+ "topics": [
+  {
+   "id": "th-greet",
+   "book": 0,
+   "title": "Greetings and how are you"
+  },
+  {
+   "id": "th-help",
+   "book": 0,
+   "title": "Understanding and asking for help"
+  },
+  {
+   "id": "th-polite",
+   "book": 0,
+   "title": "Polite words and praise"
+  }
+ ],
+ "cards": [
+  {
+   "id": "th-greet-63356477",
+   "t": "th-greet",
+   "vi": "สบายดีไหม",
+   "en": "How are you?",
+   "k": "phrase",
+   "n": "Add ครับ to be polite",
+   "r": "sabai dee mai"
+  },
+  {
+   "id": "th-greet-d34a46e0",
+   "t": "th-greet",
+   "vi": "สบายดี",
+   "en": "I’m good",
+   "k": "phrase",
+   "r": "sabai dee"
+  },
+  {
+   "id": "th-greet-e628afda",
+   "t": "th-greet",
+   "vi": "ก็ดี",
+   "en": "Pretty good",
+   "k": "phrase",
+   "r": "gaw dee"
+  },
+  {
+   "id": "th-greet-4cab6fe8",
+   "t": "th-greet",
+   "vi": "ไม่ค่อยสบาย",
+   "en": "Not so good",
+   "k": "phrase",
+   "r": "mai khoi sabai"
+  },
+  {
+   "id": "th-greet-3527fcde",
+   "t": "th-greet",
+   "vi": "แล้วคุณล่ะ",
+   "en": "And you?",
+   "k": "phrase",
+   "r": "laeo khun la"
+  },
+  {
+   "id": "th-greet-431e1902",
+   "t": "th-greet",
+   "vi": "สบาย",
+   "en": "Well, comfortable, at ease",
+   "k": "word",
+   "n": "The base word",
+   "p": "adjective",
+   "r": "sabai"
+  },
+  {
+   "id": "th-greet-b4dd1f49",
+   "t": "th-greet",
+   "vi": "สบายๆ",
+   "en": "Relaxed, take it easy",
+   "k": "word",
+   "n": "Thai and Lao. Also a relaxed answer to “how are you?”",
+   "p": "adjective",
+   "r": "sabai sabai"
+  },
+  {
+   "id": "th-help-4af0063e",
+   "t": "th-help",
+   "vi": "ผมเข้าใจครับ",
+   "en": "I understand",
+   "k": "phrase",
+   "n": "เข้า has a breathy “kh” and a falling tone. Without the breath it sounds like เก้า (nine)",
+   "r": "phom khao jai khrap"
+  },
+  {
+   "id": "th-help-758045e2",
+   "t": "th-help",
+   "vi": "ไม่เข้าใจครับ",
+   "en": "I don’t understand",
+   "k": "phrase",
+   "r": "mai khao jai khrap"
+  },
+  {
+   "id": "th-help-d9dc8fc4",
+   "t": "th-help",
+   "vi": "พูดช้าๆ หน่อยได้ไหมครับ",
+   "en": "Can you speak a little slower?",
+   "k": "phrase",
+   "r": "phuut chaa chaa noi dai mai khrap"
+  },
+  {
+   "id": "th-help-ff6307f8",
+   "t": "th-help",
+   "vi": "อีกครั้งได้ไหมครับ",
+   "en": "Can you say that again?",
+   "k": "phrase",
+   "r": "iik khrang dai mai khrap"
+  },
+  {
+   "id": "th-polite-da56ad55",
+   "t": "th-polite",
+   "vi": "ผม",
+   "en": "I",
+   "k": "word",
+   "n": "Male",
+   "p": "pronoun",
+   "r": "phom"
+  },
+  {
+   "id": "th-polite-2dce0151",
+   "t": "th-polite",
+   "vi": "ครับ",
+   "en": "Polite particle",
+   "k": "word",
+   "n": "Male. Leave it off with friends",
+   "p": "particle",
+   "r": "khrap"
+  },
+  {
+   "id": "th-polite-a1dc6a92",
+   "t": "th-polite",
+   "vi": "ขอบคุณครับ",
+   "en": "Thank you",
+   "k": "phrase",
+   "r": "khop khun khrap"
+  },
+  {
+   "id": "th-polite-707bc62a",
+   "t": "th-polite",
+   "vi": "เก่งมาก",
+   "en": "Very good, well done",
+   "k": "phrase",
+   "r": "geng maak"
+  },
+  {
+   "id": "th-polite-6d375c8d",
+   "t": "th-polite",
+   "vi": "เก้า",
+   "en": "Nine",
+   "k": "word",
+   "n": "Easy to mix up with เข้า (khao)",
+   "p": "number",
+   "r": "gao"
+  }
+ ]
+}

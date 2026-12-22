@@ -1,0 +1,417 @@
+{
+ "version": 1,
+ "lang": "id",
+ "topics": [
+  {
+   "id": "id-daily",
+   "book": 0,
+   "title": "Everyday words and phrases"
+  },
+  {
+   "id": "id-feel",
+   "book": 0,
+   "title": "Feelings and relationships"
+  },
+  {
+   "id": "id-talk",
+   "book": 0,
+   "title": "Keeping a conversation going"
+  }
+ ],
+ "cards": [
+  {
+   "id": "id-daily-5e944048",
+   "t": "id-daily",
+   "vi": "Saya mengerti / Saya paham",
+   "en": "I understand",
+   "k": "phrase",
+   "n": "Standard. Paham leans toward \"I fully get it.\"",
+   "alt": "Saya faham",
+   "an": "Malay spells it faham; mengerti is uncommon there",
+   "ok": [
+    "Saya mengerti",
+    "Saya paham"
+   ],
+   "u": "alt"
+  },
+  {
+   "id": "id-daily-2f542eb7",
+   "t": "id-daily",
+   "vi": "Ngerti",
+   "en": "Got it",
+   "k": "word",
+   "n": "Casual",
+   "p": "verb",
+   "alt": "Faham",
+   "an": "Ngerti is Indonesian slang; Malaysians just say faham",
+   "u": "alt"
+  },
+  {
+   "id": "id-daily-9bba6078",
+   "t": "id-daily",
+   "vi": "Oh, gitu",
+   "en": "Oh, I see",
+   "k": "phrase",
+   "n": "After someone explains something",
+   "alt": "Oh, macam tu",
+   "an": "Gitu is Indonesian slang for begitu; Malaysians say macam tu",
+   "u": "alt"
+  },
+  {
+   "id": "id-daily-c460fd18",
+   "t": "id-daily",
+   "vi": "Oke, siap",
+   "en": "Okay, will do",
+   "k": "phrase",
+   "n": "Agreeing to an instruction",
+   "alt": "Okey, baik",
+   "an": "In Malay, siap means ready or finished, not will do",
+   "u": "alt"
+  },
+  {
+   "id": "id-daily-39c991db",
+   "t": "id-daily",
+   "vi": "Tidak",
+   "en": "No, not",
+   "k": "word",
+   "n": "Negates verbs and adjectives",
+   "p": "adverb"
+  },
+  {
+   "id": "id-daily-9b2e2fba",
+   "t": "id-daily",
+   "vi": "Nggak / enggak",
+   "en": "No, not (casual)",
+   "k": "word",
+   "n": "Casual spoken form of tidak",
+   "p": "adverb",
+   "alt": "Tak",
+   "an": "Malaysians shorten tidak to tak; nggak is Indonesian",
+   "ok": [
+    "Nggak",
+    "enggak"
+   ],
+   "u": "alt"
+  },
+  {
+   "id": "id-daily-9694a19d",
+   "t": "id-daily",
+   "vi": "Bukan",
+   "en": "Not",
+   "k": "word",
+   "n": "Negates nouns: Bukan saya (not me)",
+   "p": "adverb"
+  },
+  {
+   "id": "id-daily-c0bed6c7",
+   "t": "id-daily",
+   "vi": "Tidak wajib",
+   "en": "Not mandatory",
+   "k": "word",
+   "n": "Kehadiran tidak wajib (attendance is not mandatory)",
+   "p": "adjective"
+  },
+  {
+   "id": "id-daily-c5644092",
+   "t": "id-daily",
+   "vi": "Tidak harus",
+   "en": "Don't have to",
+   "k": "word",
+   "n": "Softer, conversational",
+   "p": "verb",
+   "alt": "Tidak perlu",
+   "an": "In Malay, harus is closer to should or may; must is mesti or perlu",
+   "u": "alt"
+  },
+  {
+   "id": "id-daily-cf048762",
+   "t": "id-daily",
+   "vi": "Opsional",
+   "en": "Optional",
+   "k": "word",
+   "n": "Written notices",
+   "p": "adjective",
+   "alt": "Pilihan",
+   "an": "Malaysian forms mark optional fields as pilihan",
+   "u": "alt"
+  },
+  {
+   "id": "id-daily-80de363a",
+   "t": "id-daily",
+   "vi": "Sukarela",
+   "en": "Voluntary",
+   "k": "word",
+   "n": "Stresses personal choice",
+   "p": "adjective"
+  },
+  {
+   "id": "id-daily-0cf32eed",
+   "t": "id-daily",
+   "vi": "Sedikit",
+   "en": "A little",
+   "k": "word",
+   "n": "Softens what follows",
+   "p": "adverb"
+  },
+  {
+   "id": "id-daily-e9616929",
+   "t": "id-daily",
+   "vi": "Bagus",
+   "en": "Good",
+   "k": "word",
+   "n": "General praise",
+   "p": "adjective"
+  },
+  {
+   "id": "id-daily-a5de986e",
+   "t": "id-daily",
+   "vi": "Campur",
+   "en": "Mixed",
+   "k": "word",
+   "p": "adjective"
+  },
+  {
+   "id": "id-daily-4d8ac672",
+   "t": "id-daily",
+   "vi": "Kalau semuanya penting, berarti tidak ada yang penting",
+   "en": "If everything matters, then nothing matters",
+   "k": "phrase",
+   "n": "Spoken. In writing: Jika semuanya penting, maka tidak ada yang penting.",
+   "alt": "Kalau semuanya penting, bererti tidak ada yang penting",
+   "an": "Malay spells berarti as bererti; maknanya is also common",
+   "u": "alt"
+  },
+  {
+   "id": "id-feel-4b7c3def",
+   "t": "id-feel",
+   "vi": "Bagaimana perasaanmu?",
+   "en": "How do you feel?",
+   "k": "phrase",
+   "n": "Casual: Gimana perasaanmu?",
+   "alt": "Bagaimana perasaan awak?",
+   "an": "Malaysians say awak for casual you; -mu sounds literary there",
+   "u": "alt"
+  },
+  {
+   "id": "id-feel-f89f3d3b",
+   "t": "id-feel",
+   "vi": "Bagaimana perasaan Bapak / Ibu?",
+   "en": "How do you feel? (respectful)",
+   "k": "phrase",
+   "n": "Respectful, to a man / woman",
+   "alt": "Bagaimana perasaan Encik?",
+   "an": "Malay uses Encik for a man and Puan for a woman",
+   "ok": [
+    "Bagaimana perasaan Bapak?",
+    "Bagaimana perasaan Ibu?"
+   ],
+   "u": "alt"
+  },
+  {
+   "id": "id-feel-73ad0d57",
+   "t": "id-feel",
+   "vi": "Bagaimana keadaanmu?",
+   "en": "How are you doing?",
+   "k": "phrase",
+   "n": "Physical condition, such as after illness",
+   "alt": "Bagaimana keadaan awak?",
+   "an": "Malaysians say awak for casual you; -mu sounds literary there",
+   "u": "alt"
+  },
+  {
+   "id": "id-feel-cacc775a",
+   "t": "id-feel",
+   "vi": "Saya mengerti perasaanmu",
+   "en": "I understand how you feel",
+   "k": "phrase",
+   "n": "Formal: perasaan Anda",
+   "alt": "Saya faham perasaan awak",
+   "an": "Malay uses faham for understand and awak for casual you",
+   "u": "alt"
+  },
+  {
+   "id": "id-feel-4f6bc1a7",
+   "t": "id-feel",
+   "vi": "Bersyukur",
+   "en": "Thankful, grateful",
+   "k": "word",
+   "n": "Saya bersyukur untuk tim kita. (I am grateful for our team.)",
+   "p": "adjective"
+  },
+  {
+   "id": "id-feel-cd1f655a",
+   "t": "id-feel",
+   "vi": "Terima kasih",
+   "en": "Thank you",
+   "k": "word",
+   "n": "Thanking someone directly",
+   "p": "interjection"
+  },
+  {
+   "id": "id-feel-f2f16124",
+   "t": "id-feel",
+   "vi": "Bingung",
+   "en": "Confused",
+   "k": "word",
+   "n": "Also at a loss about what to do",
+   "p": "adjective",
+   "alt": "Keliru",
+   "an": "In Malay, bingung can mean dim-witted; confused is keliru",
+   "u": "alt"
+  },
+  {
+   "id": "id-feel-8ec24714",
+   "t": "id-feel",
+   "vi": "Sedih",
+   "en": "Sad",
+   "k": "word",
+   "p": "adjective"
+  },
+  {
+   "id": "id-feel-66f9c2f5",
+   "t": "id-feel",
+   "vi": "Kecewa",
+   "en": "Disappointed",
+   "k": "word",
+   "n": "An expectation wasn't met",
+   "p": "adjective"
+  },
+  {
+   "id": "id-feel-a9f80177",
+   "t": "id-feel",
+   "vi": "Senang",
+   "en": "Happy, glad",
+   "k": "word",
+   "n": "Neutral, everyday",
+   "p": "adjective",
+   "alt": "Gembira",
+   "an": "In Malay, senang means easy",
+   "u": "alt"
+  },
+  {
+   "id": "id-feel-9d3ee0dc",
+   "t": "id-feel",
+   "vi": "Kesepian",
+   "en": "Lonely",
+   "k": "word",
+   "n": "Neutral. From sepi (quiet, empty)",
+   "p": "adjective"
+  },
+  {
+   "id": "id-feel-9cdc4080",
+   "t": "id-feel",
+   "vi": "Bingung, sedikit sedih, sedikit kecewa",
+   "en": "Confused, a little sad, a little disappointed",
+   "k": "phrase",
+   "n": "Sedikit makes a hard message gentler",
+   "alt": "Keliru, sedikit sedih, sedikit kecewa",
+   "an": "Malay uses keliru for confused; bingung can sound like dim-witted",
+   "u": "alt"
+  },
+  {
+   "id": "id-feel-cddeb509",
+   "t": "id-feel",
+   "vi": "Nggak enak (hati)",
+   "en": "Feeling bad about imposing",
+   "k": "phrase",
+   "n": "Closest to Singlish \"paiseh\"",
+   "alt": "Serba salah",
+   "an": "Nggak enak is Indonesian; tak sedap hati in Malay means uneasy",
+   "ok": [
+    "Nggak enak hati",
+    "Nggak enak"
+   ],
+   "u": "alt"
+  },
+  {
+   "id": "id-feel-ecea5890",
+   "t": "id-feel",
+   "vi": "Malu",
+   "en": "Embarrassed, shy",
+   "k": "word",
+   "p": "adjective"
+  },
+  {
+   "id": "id-feel-5015634f",
+   "t": "id-feel",
+   "vi": "Sungkan / segan",
+   "en": "Holding back to be polite",
+   "k": "word",
+   "n": "Saya sungkan minta tolong. (I feel awkward asking for help.)",
+   "p": "adjective",
+   "alt": "Segan",
+   "an": "Sungkan is Indonesian, from Javanese; Malaysians say segan",
+   "ok": [
+    "Sungkan",
+    "segan"
+   ],
+   "u": "alt"
+  },
+  {
+   "id": "id-talk-078a5fef",
+   "t": "id-talk",
+   "vi": "Maaf, saya kurang mengerti",
+   "en": "Sorry, I don’t quite understand",
+   "k": "phrase",
+   "n": "Polite. Kurang (less) is softer than tidak",
+   "alt": "Maaf, saya kurang faham",
+   "an": "Malaysians say faham; mengerti is uncommon there",
+   "u": "alt"
+  },
+  {
+   "id": "id-talk-e93f7036",
+   "t": "id-talk",
+   "vi": "Bisa diulang?",
+   "en": "Can you repeat that?",
+   "k": "phrase",
+   "n": "Add Pak / Bu for respect: Bisa diulang, Pak?",
+   "alt": "Boleh ulang?",
+   "an": "In Malay, bisa means venom; can is boleh",
+   "u": "alt"
+  },
+  {
+   "id": "id-talk-7169a16b",
+   "t": "id-talk",
+   "vi": "Tolong bicara lebih pelan",
+   "en": "Please speak more slowly",
+   "k": "phrase",
+   "n": "Pelan-pelan also works casually",
+   "alt": "Tolong cakap lebih perlahan",
+   "an": "Malaysians say cakap and perlahan; pelan in Malay is a plan",
+   "u": "alt"
+  },
+  {
+   "id": "id-talk-2cd556c4",
+   "t": "id-talk",
+   "vi": "Apa artinya?",
+   "en": "What does it mean?",
+   "k": "phrase",
+   "n": "Apa artinya “kecewa”? (what does “kecewa” mean?)",
+   "alt": "Apa maksudnya?",
+   "an": "Malay spells arti as erti, but maksud is the usual word",
+   "u": "alt"
+  },
+  {
+   "id": "id-talk-eec107de",
+   "t": "id-talk",
+   "vi": "Kamu mau ngobrol tentang apa?",
+   "en": "What do you want to chat about?",
+   "k": "phrase",
+   "n": "Casual, with peers. Ngobrol = to chat",
+   "alt": "Awak nak sembang pasal apa?",
+   "an": "Ngobrol is Indonesian; Malaysians say sembang or borak",
+   "u": "alt"
+  },
+  {
+   "id": "id-talk-5e10529e",
+   "t": "id-talk",
+   "vi": "Terserah kamu",
+   "en": "Up to you",
+   "k": "phrase",
+   "n": "Casual. Respectful: Terserah Bapak / Ibu",
+   "alt": "Terpulang kepada awak",
+   "an": "Malaysians say terpulang, and awak for casual you",
+   "u": "alt"
+  }
+ ]
+}

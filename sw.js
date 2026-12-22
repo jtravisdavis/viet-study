@@ -1,6 +1,6 @@
 // Học Gì offline cache. The version changes whenever the app or the deck changes.
-const VERSION = 'viet-study-c23be76aff';
-const SHELL = ['./', 'index.html', 'deck.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const VERSION = 'viet-study-669fc13f70';
+const SHELL = ['./', 'index.html', 'deck.json', 'deck-id.json', 'deck-th.json', 'deck-fil.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION && k !== 'viet-study-fonts').map(k => caches.delete(k)))).then(() => self.clients.claim())); });
